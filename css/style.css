@@ -24,8 +24,9 @@
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-behavior: auto;
+    overflow: hidden;
+    height: 100%;
 }
 
 body {
@@ -33,7 +34,8 @@ body {
     background: var(--bg);
     color: var(--text);
     line-height: 1.65;
-    min-height: 100vh;
+    height: 100%;
+    overflow: hidden;
 }
 
 body::before {
@@ -65,8 +67,10 @@ a:hover {
 
 /* Header */
 header {
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 100;
     backdrop-filter: blur(14px);
     background: rgba(9, 12, 20, 0.88);
@@ -139,13 +143,114 @@ nav {
     transform: translateY(-7px) rotate(-45deg);
 }
 
+/* Fullscreen slides */
+.slides-viewport {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.slides-track {
+    transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+.slide {
+    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 4.5rem 0 1.5rem;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.slide-content {
+    width: 100%;
+}
+
+.slide-footer {
+    margin-top: 2rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.slide-footer a {
+    color: var(--text-muted);
+}
+
+.slide-footer a:hover {
+    color: var(--accent);
+}
+
+.site-footer-hidden {
+    display: none;
+}
+
+/* Section indicator */
+.section-indicator {
+    position: fixed;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 0.5rem 0;
+}
+
+.section-indicator::before {
+    content: "";
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    width: 1px;
+    background: var(--border);
+    z-index: -1;
+}
+
+.section-indicator button {
+    width: 10px;
+    height: 10px;
+    margin: 0.45rem 0;
+    border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    background: var(--bg);
+    cursor: pointer;
+    padding: 0;
+    transition: all var(--transition);
+    flex-shrink: 0;
+}
+
+.section-indicator button:hover {
+    border-color: var(--accent);
+}
+
+.section-indicator button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+    transform: scale(1.25);
+}
+
+.section-indicator button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
 /* Hero */
-.hero {
-    padding: 5rem 0 3.5rem;
+.hero-main {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
+    gap: 2rem;
     align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.hero {
+    padding: 0;
 }
 
 .hero-greeting {
@@ -320,7 +425,7 @@ nav {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0.85rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0;
 }
 
 .stat-card {
@@ -346,7 +451,7 @@ nav {
 
 /* Sections */
 section {
-    padding: 3.5rem 0;
+    padding: 0;
 }
 
 .section-title {
@@ -465,8 +570,20 @@ section {
 /* Projects */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+#projects .project-card {
+    padding: 1rem;
+}
+
+#projects .section-desc {
+    margin-bottom: 1rem;
+}
+
+#projects .projects-more {
+    margin-top: 1rem;
 }
 
 .project-card {
@@ -601,9 +718,8 @@ footer a:hover {
 
 /* Responsive */
 @media (max-width: 768px) {
-    .hero {
+    .hero-main {
         grid-template-columns: 1fr;
-        padding-top: 2.5rem;
         text-align: center;
     }
 
@@ -630,7 +746,19 @@ footer a:hover {
     }
 
     .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .projects-grid {
         grid-template-columns: 1fr;
+    }
+
+    .section-indicator {
+        right: 0.65rem;
+    }
+
+    .slide {
+        padding: 4.5rem 0 1rem;
     }
 }
 

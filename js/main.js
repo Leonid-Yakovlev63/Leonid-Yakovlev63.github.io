@@ -26,8 +26,6 @@ const featuredProjects = [
     { name: "password-generator", description: "Простой генератор паролей", language: "Go", stars: 0 },
     { name: "devops", description: "Тестовое задание на позицию DevOps Engineer", language: "Smarty", stars: 0 },
     { name: "frontier-os", description: "ОС низкого уровня", language: "Assembly", stars: 0 },
-    { name: "nvim", description: "My LazyVim dotfiles", language: "Lua", stars: 0 },
-    { name: "fallout-gb", description: "Игра для Game Boy", language: "C", stars: 0 },
 ];
 
 const SKIP_REPOS = new Set([
@@ -103,7 +101,7 @@ async function loadProjects() {
         const repos = await res.json();
         const projects = repos
             .filter((r) => !SKIP_REPOS.has(r.name) && !r.fork)
-            .slice(0, 6)
+            .slice(0, 4)
             .map((r) => ({
                 name: r.name,
                 description: r.description,
@@ -171,32 +169,164 @@ function initMobileMenu() {
     });
 }
 
-function initScrollSpy() {
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll(".nav-links a");
+function initSectionNav() {
+    const SECTION_IDS = ["hero", "about", "stack", "projects", "contact"];
+    const SECTION_LABELS = {
+        hero: "Главная",
+        about: "Обо мне",
+        stack: "Стек",
+        projects: "Проекты",
+        contact: "Контакты",
+    };
+    const DURATION = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500;
 
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                navLinks.forEach((link) => {
-                    link.classList.toggle(
-                        "active",
-                        link.getAttribute("href") === `#${entry.target.id}`
-                    );
-                });
-            });
+    const track = document.querySelector(".slides-track");
+    const indicator = document.getElementById("section-indicator");
+    if (!track || !indicator) return;
+
+    let currentIndex = 0;
+    let isAnimating = false;
+    let touchStartY = 0;
+
+    indicator.innerHTML = "";
+    const dots = SECTION_IDS.map((id, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", SECTION_LABELS[id]);
+        btn.setAttribute("aria-current", i === 0 ? "true" : "false");
+        btn.addEventListener("click", () => goTo(i));
+        indicator.appendChild(btn);
+        return btn;
+    });
+
+    function updateNavActive() {
+        const currentId = SECTION_IDS[currentIndex];
+        document.querySelectorAll(".nav-links a").forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+        });
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentIndex);
+            dot.setAttribute("aria-current", i === currentIndex ? "true" : "false");
+        });
+        if (currentId) {
+            history.replaceState(null, "", `#${currentId}`);
+        }
+    }
+
+    function updatePosition() {
+        track.style.transition = DURATION ? `transform ${DURATION}ms cubic-bezier(0.4, 0, 0.2, 1)` : "none";
+        track.style.transform = `translateY(-${currentIndex * 100}vh)`;
+        updateNavActive();
+    }
+
+    function goTo(index) {
+        if (isAnimating || index === currentIndex || index < 0 || index >= SECTION_IDS.length) {
+            return;
+        }
+
+        isAnimating = true;
+        currentIndex = index;
+        updatePosition();
+
+        if (DURATION) {
+            setTimeout(() => {
+                isAnimating = false;
+            }, DURATION);
+        } else {
+            isAnimating = false;
+        }
+    }
+
+    function goNext() {
+        goTo(currentIndex + 1);
+    }
+
+    function goPrev() {
+        goTo(currentIndex - 1);
+    }
+
+    function isInteractiveTarget(target) {
+        return target.closest("a, button, input, textarea, select, [contenteditable]");
+    }
+
+    window.addEventListener(
+        "wheel",
+        (e) => {
+            e.preventDefault();
+            if (isAnimating) return;
+            if (e.deltaY > 0) goNext();
+            else if (e.deltaY < 0) goPrev();
         },
-        { rootMargin: "-40% 0px -50% 0px" }
+        { passive: false }
     );
 
-    sections.forEach((s) => observer.observe(s));
+    window.addEventListener("keydown", (e) => {
+        if (isAnimating) return;
+
+        switch (e.key) {
+            case "ArrowDown":
+            case "PageDown":
+                e.preventDefault();
+                goNext();
+                break;
+            case "ArrowUp":
+            case "PageUp":
+                e.preventDefault();
+                goPrev();
+                break;
+            case " ":
+                if (isInteractiveTarget(e.target)) return;
+                e.preventDefault();
+                goNext();
+                break;
+        }
+    });
+
+    window.addEventListener(
+        "touchstart",
+        (e) => {
+            touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "touchend",
+        (e) => {
+            if (isAnimating) return;
+            const deltaY = touchStartY - e.changedTouches[0].clientY;
+            if (Math.abs(deltaY) < 50) return;
+            if (deltaY > 0) goNext();
+            else goPrev();
+        },
+        { passive: true }
+    );
+
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+            const id = a.getAttribute("href").slice(1);
+            const idx = SECTION_IDS.indexOf(id);
+            if (idx >= 0) {
+                e.preventDefault();
+                goTo(idx);
+            }
+        });
+    });
+
+    document.querySelector(".logo")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        goTo(0);
+    });
+
+    const hashIdx = SECTION_IDS.indexOf(location.hash.slice(1));
+    if (hashIdx >= 0) currentIndex = hashIdx;
+    updatePosition();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
     initTyping();
+    initSectionNav();
     initMobileMenu();
-    initScrollSpy();
     loadGitHubStats();
     loadProjects();
 });

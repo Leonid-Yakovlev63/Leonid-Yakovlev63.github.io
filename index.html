@@ -33,8 +33,13 @@
         </div>
     </header>
 
-    <main class="container">
-        <section class="hero">
+    <nav class="section-indicator" id="section-indicator" aria-label="Навигация по секциям"></nav>
+
+    <div class="slides-viewport">
+    <main class="container slides-track">
+        <section id="hero" class="slide hero">
+            <div class="slide-content">
+            <div class="hero-main">
             <div class="hero-content">
                 <p class="hero-greeting">// developer portfolio</p>
                 <h1>Привет, я <span class="highlight">Леонид Яковлев</span></h1>
@@ -86,24 +91,27 @@
 }</code></pre>
                 </div>
             </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-repos">25</div>
+                    <div class="stat-label">репозиториев</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-followers">48</div>
+                    <div class="stat-label">подписчиков</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-since">2021</div>
+                    <div class="stat-label">на GitHub</div>
+                </div>
+            </div>
+            </div>
         </section>
 
-        <div class="stats">
-            <div class="stat-card">
-                <div class="stat-value" id="stat-repos">25</div>
-                <div class="stat-label">репозиториев</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value" id="stat-followers">48</div>
-                <div class="stat-label">подписчиков</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value" id="stat-since">2021</div>
-                <div class="stat-label">на GitHub</div>
-            </div>
-        </div>
-
-        <section id="about">
+        <section id="about" class="slide">
+            <div class="slide-content">
             <h2 class="section-title">Обо мне</h2>
             <div class="about-grid">
                 <p class="about-text">
@@ -127,9 +135,11 @@
                     </li>
                 </ul>
             </div>
+            </div>
         </section>
 
-        <section id="stack">
+        <section id="stack" class="slide">
+            <div class="slide-content">
             <h2 class="section-title">Стек</h2>
             <div class="stack-grid">
                 <div class="stack-group">
@@ -161,18 +171,22 @@
                     </div>
                 </div>
             </div>
+            </div>
         </section>
 
-        <section id="projects">
+        <section id="projects" class="slide">
+            <div class="slide-content">
             <h2 class="section-title">Проекты</h2>
             <p class="section-desc">Открытые репозитории с GitHub</p>
             <div class="projects-grid" id="projects-grid"></div>
             <a href="https://github.com/Leonid-Yakovlev63?tab=repositories" class="projects-more" target="_blank" rel="noopener">
                 Все репозитории →
             </a>
+            </div>
         </section>
 
-        <section id="contact">
+        <section id="contact" class="slide">
+            <div class="slide-content">
             <h2 class="section-title">Контакты</h2>
             <p class="section-desc">Напишите — отвечу.</p>
             <div class="contact-grid">
@@ -194,10 +208,13 @@
                     GitHub
                 </a>
             </div>
+            <p class="slide-footer">Собрано на чистом HTML/CSS/JS · <a href="https://github.com/Leonid-Yakovlev63/Leonid-Yakovlev63.github.io">исходники</a> · &copy; 2026 Леонид Яковлев</p>
+            </div>
         </section>
     </main>
+    </div>
 
-    <footer>
+    <footer class="site-footer-hidden">
         <div class="container">
             <p>Собрано на чистом HTML/CSS/JS · <a href="https://github.com/Leonid-Yakovlev63/Leonid-Yakovlev63.github.io">исходники</a></p>
             <p>&copy; 2026 Леонид Яковлев</p>
