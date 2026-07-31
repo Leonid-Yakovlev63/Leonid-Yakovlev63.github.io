@@ -13,6 +13,13 @@
     --font-mono: "JetBrains Mono", monospace;
     --radius: 10px;
     --transition: 0.2s ease;
+    --viewport-h: 100vh;
+}
+
+@supports (height: 100dvh) {
+    :root {
+        --viewport-h: 100dvh;
+    }
 }
 
 *,
@@ -145,8 +152,9 @@ nav {
 
 /* Fullscreen slides */
 .slides-viewport {
-    height: 100vh;
+    height: var(--viewport-h);
     overflow: hidden;
+    touch-action: none;
 }
 
 .slides-track {
@@ -155,8 +163,8 @@ nav {
 }
 
 .slide {
-    height: 100vh;
-    min-height: 100vh;
+    height: var(--viewport-h);
+    min-height: var(--viewport-h);
     display: flex;
     align-items: center;
     padding: 4.5rem 0 1.5rem;
@@ -721,6 +729,7 @@ footer a:hover {
     .hero-main {
         grid-template-columns: 1fr;
         text-align: center;
+        gap: 1.1rem;
     }
 
     .hero-desc {
@@ -757,8 +766,32 @@ footer a:hover {
         right: 0.65rem;
     }
 
+    .section-indicator button {
+        width: 13px;
+        height: 13px;
+        margin: 0.4rem 0;
+    }
+
     .slide {
-        padding: 4.5rem 0 1rem;
+        padding: 4.25rem 0 0.9rem;
+        align-items: flex-start;
+    }
+
+    .slide-content {
+        padding-top: 0.5rem;
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+        margin-bottom: 0.9rem;
+    }
+
+    .about-grid {
+        gap: 1.1rem;
+    }
+
+    .stack-group {
+        padding: 0.9rem;
     }
 }
 
@@ -791,5 +824,154 @@ footer a:hover {
 
     nav {
         position: relative;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+        min-height: 1.5em;
+    }
+
+    .hero-location {
+        margin-bottom: 0.9rem;
+    }
+
+    .hero-desc {
+        font-size: 0.85rem;
+        margin-bottom: 1.1rem;
+    }
+
+    .avatar {
+        width: 88px;
+        height: 88px;
+    }
+
+    .hero-visual {
+        gap: 0.9rem;
+    }
+
+    .stats {
+        gap: 0.5rem;
+    }
+
+    .stat-card {
+        padding: 0.7rem;
+    }
+
+    .stat-value {
+        font-size: 1.15rem;
+    }
+
+    .stat-label {
+        font-size: 0.68rem;
+    }
+
+    .about-text {
+        font-size: 0.85rem;
+    }
+
+    .focus-list {
+        gap: 0.6rem;
+    }
+
+    .focus-list li {
+        padding: 0.75rem;
+    }
+
+    .section-desc {
+        font-size: 0.82rem;
+        margin: -0.35rem 0 1rem;
+    }
+
+    .project-card {
+        padding: 0.85rem;
+    }
+
+    .contact-link {
+        padding: 0.65rem 0.9rem;
+        font-size: 0.8rem;
+    }
+
+    .contact-link svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .slide-footer {
+        margin-top: 1.2rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .terminal {
+        display: none;
+    }
+
+    .hero-main {
+        gap: 0.8rem;
+    }
+
+    .hero-desc {
+        font-size: 0.82rem;
+    }
+}
+
+@media (max-height: 640px) {
+    .slide {
+        padding-top: 3.75rem;
+        padding-bottom: 0.6rem;
+    }
+
+    .section-title {
+        margin-bottom: 0.7rem;
+    }
+
+    .section-desc {
+        margin-bottom: 0.7rem;
+    }
+
+    .stats {
+        gap: 0.4rem;
+    }
+
+    .stat-card {
+        padding: 0.55rem;
+    }
+
+    .stat-value {
+        font-size: 1.05rem;
+    }
+
+    .stat-label {
+        font-size: 0.66rem;
+    }
+
+    .stack-grid,
+    .about-grid,
+    .projects-grid {
+        gap: 0.6rem;
+    }
+
+    .stack-group {
+        padding: 0.7rem;
+    }
+
+    .stack-group h3 {
+        margin-bottom: 0.5rem;
+    }
+
+    .focus-list li {
+        padding: 0.6rem;
+    }
+
+    .project-card {
+        padding: 0.7rem;
+    }
+
+    .about-grid {
+        gap: 0.75rem;
     }
 }

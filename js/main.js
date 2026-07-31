@@ -182,7 +182,8 @@ function initSectionNav() {
 
     const track = document.querySelector(".slides-track");
     const indicator = document.getElementById("section-indicator");
-    if (!track || !indicator) return;
+    const viewport = document.querySelector(".slides-viewport");
+    if (!track || !indicator || !viewport) return;
 
     let currentIndex = 0;
     let isAnimating = false;
@@ -213,9 +214,13 @@ function initSectionNav() {
         }
     }
 
+    function viewportHeight() {
+        return viewport.clientHeight || window.innerHeight;
+    }
+
     function updatePosition() {
         track.style.transition = DURATION ? `transform ${DURATION}ms cubic-bezier(0.4, 0, 0.2, 1)` : "none";
-        track.style.transform = `translateY(-${currentIndex * 100}vh)`;
+        track.style.transform = `translateY(-${currentIndex * viewportHeight()}px)`;
         updateNavActive();
     }
 
@@ -321,6 +326,16 @@ function initSectionNav() {
     const hashIdx = SECTION_IDS.indexOf(location.hash.slice(1));
     if (hashIdx >= 0) currentIndex = hashIdx;
     updatePosition();
+
+    function syncPosition() {
+        track.style.transition = "none";
+        track.style.transform = `translateY(-${currentIndex * viewportHeight()}px)`;
+    }
+
+    window.addEventListener("resize", syncPosition);
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncPosition);
+    }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
