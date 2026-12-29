@@ -10,7 +10,6 @@
   --surface: #fff;
   --ink: #141d32;
   --text: #4a5975;
-  --muted: #7887a1;
   --border: #dfe5f0;
   --accent: #245ee5;
   --sky: #edf4ff;
@@ -23,7 +22,6 @@
   --surface: #25262c;
   --ink: #ececf1;
   --text: #b7bfd1;
-  --muted: #9da5ba;
   --border: #363843;
   --accent: #a5b4fc;
   --sky: #232b46;
@@ -38,11 +36,13 @@ body {
   font: 1rem/1.5 Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, p { margin: 0 }
+h1, h2, p { margin: 0 }
 a { text-decoration: none; color: inherit }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
-svg { width: 21px; height: 21px; flex: none }
-svg:not([fill]) {
+svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
@@ -51,8 +51,8 @@ svg:not([fill]) {
 }
 .container { width: min(1040px, 90%); margin-inline: auto }
 header { background: var(--surface); border-bottom: 1px solid var(--border) }
-.bar, .brand, .github { display: flex; align-items: center }
-.bar { min-height: 76px }
+.bar, .brand { display: flex; align-items: center }
+.bar { min-height: 76px; justify-content: space-between }
 .brand { gap: 12px; font-size: 1.1rem; font-weight: 680; letter-spacing: -.025em }
 .brand .terminal {
   width: 35px;
@@ -62,8 +62,6 @@ header { background: var(--surface); border-bottom: 1px solid var(--border) }
   stroke-width: 2.4;
   border-radius: 10px;
 }
-.github { margin-left: auto; gap: 8px; min-height: 44px; font-size: .94rem; font-weight: 550 }
-.github::after { content: ''; margin: 0 12px; height: 22px; border-right: 1px solid var(--border) }
 #theme {
   padding: 10px;
   margin-right: -10px;
@@ -76,17 +74,9 @@ header { background: var(--surface); border-bottom: 1px solid var(--border) }
 #theme svg { display: block; width: 23px; height: 23px }
 #theme .sun, [data-theme="dark"] #theme .moon { display: none }
 [data-theme="dark"] #theme .sun { display: block }
-#theme:hover { background: var(--page) }
-#theme:hover, .github:hover { color: var(--accent) }
-main { padding-block: clamp(36px, 5vh, 60px) 60px }
-section + section { margin-top: 44px }
-h1 {
-  margin-bottom: 30px;
-  font-size: clamp(2rem, 3.5vw, 2.65rem);
-  line-height: 1.2;
-  letter-spacing: -.045em;
-  font-weight: 720;
-}
+#theme:hover { background: var(--page); color: var(--accent) }
+main { padding-block: clamp(24px, 4vw, 40px) }
+nav { display: grid; gap: clamp(20px, 3vw, 32px) }
 .feature {
   display: block;
   position: relative;
@@ -130,52 +120,17 @@ h1 {
   box-shadow: 0 3px 7px #245ee524;
 }
 .feature:hover .open { background: #164dd1 }
-h3 { margin: 28px 0 16px; font-size: 1.4rem; letter-spacing: -.03em; font-weight: 660 }
-.shortcuts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px }
-.shortcuts a {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: var(--surface);
-  padding: 23px 20px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  font-weight: 600;
-  letter-spacing: -.018em;
-  box-shadow: var(--shadow);
-}
-.shortcuts a:hover { border-color: var(--accent) }
-.icon { width: 46px; height: 46px; padding: 11px; border-radius: 13px; background: color-mix(in srgb, currentColor 10%, transparent) }
-.start { color: #2861e9 }
-.traffic { color: #008971 }
-.debug { color: #8246d2 }
-[data-theme="dark"] .start { color: #86adff }
-[data-theme="dark"] .traffic { color: #55dabb }
-[data-theme="dark"] .debug { color: #c19bff }
-.arrow { color: var(--muted); margin-left: auto }
-.shortcuts a:hover .arrow { color: var(--accent) }
 @media (prefers-reduced-motion: no-preference) {
-  .arrow, .open svg { transition: transform .18s ease }
-  a:hover .arrow, a:hover .open svg { transform: translateX(4px) }
-}
-@media (max-width: 1100px) {
-  .shortcuts { gap: 12px }
-  .shortcuts a { gap: 10px; padding: 20px 14px; font-size: .95rem }
+  .open svg { transition: transform .18s ease }
+  a:hover .open svg { transform: translateX(4px) }
 }
 @media (max-width: 965px) {
-  .shortcuts { grid-template-columns: 1fr }
-  .shortcuts a { padding: 14px 18px; gap: 16px; font-size: 1rem }
-  .icon { width: 40px; height: 40px; padding: 9px }
   .feature::before { left: 44%; background-size: 100% auto }
 }
 @media (max-width: 660px) {
   .bar { min-height: 64px }
   .brand { gap: 9px; font-size: .97rem }
   .brand .terminal { width: 30px; height: 30px; border-radius: 8px }
-  .github span { display: none }
-  .github::after { margin: 0 5px }
-  main { padding-block: 34px }
-  h1 { font-size: 1.8rem; margin-bottom: 20px }
   .feature {
     --art-height: clamp(144px, 43vw, 230px);
     padding: 28px 24px calc(var(--art-height) + 10px);
@@ -185,7 +140,4 @@ h3 { margin: 28px 0 16px; font-size: 1.4rem; letter-spacing: -.03em; font-weight
   .feature h2 { font-size: clamp(1.6rem, 7.4vw, 2rem) }
   .feature p { max-width: 20em; font-size: .96rem; margin-block: 10px 20px }
   .open { padding: 11px 16px; gap: 10px; font-size: .9rem }
-  h3 { margin: 24px 0 14px; font-size: 1.18rem }
-  section + section { margin-top: 32px }
-  .shortcuts a { gap: 12px; padding: 13px; font-size: .94rem; border-radius: 14px }
 }
