@@ -49,11 +49,12 @@ help.onclick = e => { if (e.target === help) {
   if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) help.close();
 }};
 const docs = $('.tools .docs');
+const searchPlaceholder = query.placeholder;
 function layout() {
   if (innerWidth > 1040 && document.body.classList.contains('nav-open')) menu(false);
   if (innerWidth <= 550) $('.rail-bottom').prepend(docs);
   else if (docs.parentElement !== $('.tools')) $('.tools').prepend(docs);
-  query.placeholder = innerWidth <= 720 ? 'Поиск…' : 'Поиск по командам и ресурсам…';
+  query.placeholder = innerWidth <= 720 ? 'Поиск…' : searchPlaceholder;
 }
 layout();
 window.addEventListener('resize', layout);
@@ -69,16 +70,26 @@ function syncSave(card) {
 function updateCount() {
   $('.count',favButton).textContent = cards.filter(card => saved.has(card.id)).length;
 }
+const tokenPatterns = {
+  command: /^(?<cmd>istioctl|kubectl|groovyc?)\b|(?<!\S)(?<flag>--?[\w-]+)(?==|\s|$)|=[^\s,]+|"[^"]+"|'[^']+'|\b\d+\b/gm,
+  yaml: /(?<key>^[ \t-]*[\w.-]+(?=:))|"[^"]*"|\b\d+(?:ms|s)?\b/gm,
+  groovy: new RegExp([
+    /'''[\s\S]*?'''|"""[\s\S]*?"""/,
+    /'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|\/(?:\\.|[^/\\\n])+\//,
+    /\b(?:\d+(?:\.\d+)?|true|false|null)\b/,
+    /(?<keyword>\b(?:as|assert|break|case|catch|class|def|default|else|final|for|if|import|in|instanceof|new|return|switch|throw|trait|try|while)\b)/,
+    /(?<type>@?\b[A-Z]\w*|\b(?:int|boolean|void|println)\b)/
+  ].map(pattern => pattern.source).join('|'), 'g')
+};
 function highlight(pre, source, kind) {
-  const tokens = kind === 'yaml' ? /(^[ \t-]*[\w.-]+(?=:)|"[^"]*"|\b\d+(?:ms|s)?\b)/gm :
-    /(^istioctl\b|^kubectl\b|(?<!\S)--?[\w-]+(?==|\s|$)|=[^\s,]+|"[^"]+"|\b\d+\b)/gm;
+  const tokens = tokenPatterns[kind] || tokenPatterns.command;
   let pos = 0;
   pre.replaceChildren();
   for (const match of source.matchAll(tokens)) {
     const t = match[0], span = document.createElement('span');
     pre.append(source.slice(pos, match.index));
-    span.className = kind === 'yaml' ? (source[match.index+t.length] === ':' ? 'yaml-key' : 'val') :
-      t.startsWith('-') ? 'flag' : /^(istioctl|kubectl)$/.test(t) ? 'cmd' : 'val';
+    const {cmd, flag, key, keyword, type} = match.groups;
+    span.className = flag || keyword ? 'flag' : cmd || type ? 'cmd' : key ? 'yaml-key' : 'val';
     span.textContent = t;
     pre.append(span);
     pos = match.index + t.length;

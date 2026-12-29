@@ -105,6 +105,7 @@ h1 {
   background: right bottom / 100% 100% no-repeat;
   z-index: -1;
 }
+.groovy::before { background-image: url(groovy.svg); mask-image: linear-gradient(transparent, black 10%) }
 .kubernetes::before { background-image: url(kubernetes.svg) }
 .istio::before { background-image: url(sail.svg) }
 [data-theme="dark"] .feature::before { filter: brightness(.83) hue-rotate(15deg) }

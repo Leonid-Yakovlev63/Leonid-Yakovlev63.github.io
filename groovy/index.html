@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="ru" data-sheet="groovy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Шпаргалка по Groovy на русском языке. Команды для запуска скриптов, примеры работы со строками, коллекциями, замыканиями, классами, файлами и JSON.">
+  <title>Groovy Cheat Sheet — шпаргалка по Groovy</title>
+  <link rel="icon" href="../assets/groovy-logo.svg">
+  <script src="../assets/settings.js"></script>
+  <link rel="stylesheet" href="../assets/sheet.css">
+</head>
+<body id="top">
+<a class="skip a11y" href="#content">Перейти к шпаргалке</a>
+<header class="top">
+  <button class="icon-button" id="menu" aria-label="Разделы" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-menu"/></svg></button>
+  <a class="brand" href="#top" aria-label="Groovy 5 и новее, в начало"><img class="logo" src="../assets/groovy-logo.svg" alt="">Groovy<span class="version">v5+</span></a>
+  <div class="top-inner">
+    <div class="search" role="search">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-search"/></svg>
+      <input id="query" type="search" autocomplete="off" spellcheck="false" aria-label="Поиск по шпаргалке" placeholder="Поиск по коду и описаниям…" aria-keyshortcuts="Control+k Meta+k /">
+      <kbd id="shortcut" aria-hidden="true">Ctrl K</kbd>
+      <button class="icon-button" id="clear" hidden aria-label="Очистить поиск"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-close"/></svg></button>
+    </div>
+    <div class="tools">
+      <a class="docs" href="https://groovy-lang.org/documentation.html" target="_blank" rel="noopener" aria-label="Открыть документацию Groovy"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-book"/></svg><span>Документация</span><svg class="icon external" aria-hidden="true"><use href="../assets/icons.svg#i-link"/></svg></a>
+      <span class="divider"></span>
+      <button class="icon-button" id="print" aria-label="Печать или сохранение в PDF" title="Печать или сохранение в PDF"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-printer"/></svg></button>
+      <button class="icon-button" id="theme" aria-label="Тёмная тема"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="shade"></div>
+<aside id="sidebar" class="sidebar" aria-label="Навигация">
+  <p class="side-label">Разделы</p>
+  <nav aria-label="Разделы шпаргалки" id="nav"></nav>
+  <div class="nav-rule"></div>
+  <button class="nav-item" id="favorites" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-bookmark"/></svg>Избранное<span class="count">0</span></button>
+  <div class="rail-bottom">
+    <button class="nav-item" id="keys" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-keyboard"/></svg>Горячие клавиши<kbd>?</kbd></button>
+  </div>
+</aside>
+<div class="page">
+<main id="content">
+  <div class="intro">
+    <div class="intro-text">
+      <h1><span>Groovy</span> Cheat Sheet</h1>
+      <p>Синтаксис, коллекции, замыкания и работа с JSON</p>
+    </div>
+    <img class="art" src="../assets/groovy.svg" alt="" width="640" height="320">
+  </div>
+  <div class="filters">
+    <div class="tabs" role="group" aria-label="Формат">
+      <button class="tab" data-filter="all" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-grid"/></svg>Все</button>
+      <button class="tab" data-filter="command" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-terminal"/></svg>Команды</button>
+      <button class="tab" data-filter="groovy" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-code"/></svg>Код</button>
+      <button class="tab" data-filter="note" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-book"/></svg>Справка</button>
+    </div>
+    <button class="small-action" id="fold" aria-label="Свернуть всё"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-fold"/></svg><span>Свернуть всё</span></button>
+  </div>
+  <div class="state" hidden><span role="status" id="results"></span><button id="reset">Сбросить</button></div>
+  <div class="empty" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-search"/></svg><h2></h2><p></p><button>Показать всё</button></div>
+  <section class="topic" id="start" data-icon="start">
+    <h2>Быстрый старт</h2>
+    <div class="cards">
+      <article id="version" data-tags="установка версия cli java jdk">
+        <h3>Версии Groovy и JVM</h3>
+        <p>Проверьте, что команда <code>groovy</code> доступна, и узнайте, какая версия Java запускает скрипты.</p>
+        <pre>groovy --version</pre>
+      </article>
+      <article id="one-liner" data-tags="однострочник запуск консоль cli bash">
+        <h3>Выполнить код без файла</h3>
+        <p>Флаг <code>-e</code> принимает код в виде строки. Эта команда выведет сумму чисел от 1 до 10.</p>
+        <pre>groovy -e 'println((1..10).sum())'</pre>
+      </article>
+      <article id="hello" data-kind="groovy" data-tags="привет мир hello world аргументы скрипт main">
+        <h3>Первый скрипт</h3>
+        <p>Сохраните код в <code>hello.groovy</code>. Имя берётся из первого аргумента, а без аргументов скрипт приветствует мир.</p>
+<pre>def name = args ? args[0] : 'мир'
+println "Привет, $name!"</pre>
+      </article>
+      <article id="run-script" data-tags="запуск файл аргументы args cli">
+        <h3>Передать аргумент скрипту</h3>
+        <p>Запустите команду в каталоге с <code>hello.groovy</code>. В консоли появится <code>Привет, Анна!</code></p>
+        <pre>groovy hello.groovy Анна</pre>
+      </article>
+      <article id="stdin" data-tags="поток ввод stdin cli фильтр grep bash">
+        <h3>Отфильтровать строки</h3>
+        <p>С флагом <code>-n</code> Groovy выполняет код для каждой строки ввода. Здесь он выведет строки из <code>app.log</code>, содержащие <code>ERROR</code>.</p>
+        <pre>groovy -n -e 'if (line.contains("ERROR")) println line' app.log</pre>
+      </article>
+      <article id="compile" data-tags="сборка jvm байткод компилятор groovyc cli">
+        <h3>Скомпилировать скрипт</h3>
+        <p>Записать байткод в каталог <code>out</code>. Для обычного запуска через <code>groovy</code> отдельная компиляция не нужна.</p>
+        <pre>groovyc -d out hello.groovy</pre>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="basics" data-icon="code" data-color="indigo">
+    <h2>Переменные и типы</h2>
+    <div class="cards">
+      <article id="variables" data-kind="groovy" data-tags="объявление динамическая типизация константа def final">
+        <h3>Объявить переменные</h3>
+        <p>С <code>def</code> можно опустить тип. Явный тип ограничивает присваивание, а <code>final</code> запрещает присвоить переменной новое значение.</p>
+<pre>def host = 'localhost'
+int port = 8080
+final String url = "http://$host:$port"
+assert url == 'http://localhost:8080'</pre>
+      </article>
+      <article id="conversion" data-kind="groovy" data-tags="приведение типов преобразование число строка cast parse">
+        <h3>Преобразовать строку в число</h3>
+        <p>Проверьте формат через <code>isInteger()</code>, если строка пришла от пользователя. Для дробных чисел есть <code>toBigDecimal()</code>.</p>
+<pre>def raw = '8080'
+int port = raw.isInteger()
+    ? raw.toInteger() : 80
+assert port == 8080
+assert ('2.50' as BigDecimal) == 2.5</pre>
+      </article>
+      <article id="numbers" data-kind="groovy" data-tags="математика арифметика BigDecimal деление степень остаток">
+        <h3>Деление и степень</h3>
+        <p>При делении двух целых через <code>/</code> получается <code>BigDecimal</code>. Для целой части используйте <code>intdiv</code>, для остатка — <code>%</code>.</p>
+<pre>assert 7 / 2 == 3.5
+assert 7.intdiv(2) == 3
+assert 7 % 2 == 1
+assert 2 ** 8 == 256</pre>
+      </article>
+      <article id="unpack" data-kind="groovy" data-tags="множественное присваивание деструктуризация распаковка список tuple">
+        <h3>Разобрать список по переменным</h3>
+        <p>Значения присваиваются слева направо. Если элементов не хватит, оставшиеся переменные получат <code>null</code>.</p>
+<pre>def addr = 'api:443'
+def (host, port) = addr.split(':')
+assert host == 'api'
+assert port == '443'</pre>
+      </article>
+      <article id="imports" data-kind="note" data-tags="import пакеты java стандартные классы автоматически">
+        <h3>Что доступно без импорта</h3>
+        <p>Groovy подключает <code>java.lang.*</code>, <code>java.util.*</code>, <code>java.io.*</code>, <code>java.net.*</code>, <code>java.time.*</code>, <code>groovy.lang.*</code>, <code>groovy.util.*</code>, а также <code>BigInteger</code> и <code>BigDecimal</code>. Например, <code>File</code> можно использовать сразу.</p>
+      </article>
+      <article id="script-scope" data-kind="note" data-tags="binding область видимости local field MissingPropertyException">
+        <h3>Почему метод не видит переменную</h3>
+        <p>Переменная с <code>def</code> на верхнем уровне скрипта локальна для <code>run()</code>. Передайте её в метод как аргумент или объявите поле через <code>@groovy.transform.Field</code>. Замыкание в той же области видимости может обратиться к ней напрямую.</p>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="operators" data-icon="terminal" data-color="cyan">
+    <h2>Операторы</h2>
+    <div class="cards">
+      <article id="safe-navigation" data-kind="groovy" data-tags="безопасная навигация null safe navigation NullPointerException">
+        <h3>Безопасный доступ через ?.</h3>
+        <p>Если объект слева равен <code>null</code>, оператор вернёт <code>null</code>. Ставьте <code>?.</code> на каждом шаге, где значение может отсутствовать.</p>
+<pre>def user = [profile: null]
+def name = user.profile?.name?.trim()
+assert name == null</pre>
+      </article>
+      <article id="elvis" data-kind="groovy" data-tags="elvis элвис значение по умолчанию fallback groovy truth">
+        <h3>Значение по умолчанию через ?:</h3>
+        <p>Оператор Элвиса подставляет правую часть для любого ложного значения. Чтобы сохранить ноль, проверьте <code>null</code> явно.</p>
+<pre>def n = 0
+assert (n ?: 3) == 3
+assert (n == null ? 3 : n) == 0</pre>
+      </article>
+      <article id="identity" data-kind="groovy" data-tags="equals is равенство объекты ссылка сравнение">
+        <h3>Равенство и идентичность</h3>
+        <p>Сравните содержимое списков через <code>==</code>. Оператор <code>===</code> проверяет, указывают ли обе ссылки на один объект.</p>
+<pre>def a = [1, 2]
+def b = [1, 2]
+assert a == b
+assert a !== b</pre>
+      </article>
+      <article id="ranges" data-kind="groovy" data-tags="range интервал границы входит in диапазоны">
+        <h3>Границы диапазона</h3>
+        <p>Диапазон <code>..</code> включает оба конца, <code>..&lt;</code> исключает правую границу. Через <code>in</code> можно проверить принадлежность.</p>
+<pre>assert 200 in 200..299
+assert (0..&lt;3).toList() == [0, 1, 2]
+assert (3..1).toList() == [3, 2, 1]</pre>
+      </article>
+      <article id="spread" data-kind="groovy" data-tags="spread dot проекция коллекция список распаковка">
+        <h3>Собрать свойства через *.</h3>
+        <p>Оператор <code>*.</code> обращается к свойству каждого элемента. На месте пустой ссылки в результате останется <code>null</code>.</p>
+<pre>def xs = [[id: 7], null, [id: 9]]
+assert xs*.id == [7, null, 9]</pre>
+      </article>
+      <article id="safe-index" data-kind="groovy" data-tags="safe index null индекс массив список map">
+        <h3>Безопасный индекс ?[]</h3>
+        <p>Если самой коллекции нет, чтение через <code>?[]</code> вернёт <code>null</code>, а запись будет пропущена.</p>
+<pre>List names = null
+assert names?[0] == null
+names?[0] = 'Анна'
+assert names == null</pre>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="control" data-icon="route" data-color="amber">
+    <h2>Условия и циклы</h2>
+    <div class="cards">
+      <article id="truth" data-kind="note" data-tags="boolean истина ложь приведение false true asBoolean">
+        <h3>Groovy Truth</h3>
+        <p>В условии <code>if</code> значения <code>null</code>, <code>false</code>, число <code>0</code>, пустые строки, списки и карты считаются ложными. Строка <code>'false'</code> непустая, поэтому условие выполнится. Для текстового флага используйте <code>toBoolean()</code>.</p>
+      </article>
+      <article id="branches" data-kind="groovy" data-tags="ветвление if else тернарный оператор boolean">
+        <h3>Выбрать одно из двух значений</h3>
+        <p>Тернарный оператор возвращает результат выбранной ветки. Для нескольких действий удобнее блок <code>if</code>.</p>
+<pre>def errors = ['timeout']
+def status = errors ? 'FAIL' : 'OK'
+if (errors) {
+    println errors.join(', ')
+}
+assert status == 'FAIL'</pre>
+      </article>
+      <article id="switch" data-kind="groovy" data-tags="case switch выражение диапазон сопоставление проверка http">
+        <h3>Разобрать код ответа через switch</h3>
+        <p>В ветке <code>case</code> можно указать диапазон или список. В форме со стрелками результат возвращается без <code>break</code>.</p>
+<pre>def status = 429
+def action = switch (status) {
+    case 200..299 -> 'ok'
+    case [429, 503] -> 'retry'
+    default -> 'fail'
+}
+assert action == 'retry'</pre>
+      </article>
+      <article id="for-in" data-kind="groovy" data-tags="for in break continue остановить обход итерация">
+        <h3>Прервать цикл по условию</h3>
+        <p>В цикле <code>for</code> используйте <code>break</code> для выхода и <code>continue</code> для перехода к следующему элементу.</p>
+<pre>def sum = 0
+for (n in [2, 3, 0, 4]) {
+    if (n == 0) break
+    sum += n
+}
+assert sum == 5</pre>
+      </article>
+      <article id="times" data-kind="groovy" data-tags="повторить несколько раз цикл times upto индекс">
+        <h3>Повторить действие N раз</h3>
+        <p>Метод <code>times</code> передаёт индексы с нуля. Чтобы вывести номера попыток с единицы, прибавьте <code>1</code>.</p>
+<pre>3.times { i ->
+    println "Попытка ${i + 1}"
+}</pre>
+      </article>
+      <article id="with-index" data-kind="groovy" data-tags="цикл индекс нумерация список перебор each">
+        <h3>Перебрать элементы с индексом</h3>
+        <p>В <code>eachWithIndex</code> первым аргументом идёт сам элемент, вторым — его индекс.</p>
+<pre>def steps = ['build', 'test']
+steps.eachWithIndex { step, i ->
+    println "$i → $step"
+}</pre>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="strings" data-icon="text" data-color="cyan">
+    <h2>Строки и regex</h2>
+    <div class="cards">
+      <article id="interpolation" data-kind="groovy" data-tags="кавычки gstring string подстановка переменных шаблон">
+        <h3>Интерполяция в GString</h3>
+        <p>В двойных кавычках <code>$name</code> подставляет переменную, а <code>${…}</code> вычисляет выражение. В одинарных кавычках подстановки нет, но работают управляющие последовательности вроде <code>\n</code>.</p>
+<pre>def name = 'api'
+def port = 8000
+def addr = "$name:${port + 1}"
+assert addr == 'api:8001'
+assert '$name' == '$' + 'name'</pre>
+      </article>
+      <article id="multiline" data-kind="groovy" data-tags="многострочный текст перенос строки отступы triple quotes">
+        <h3>Многострочный текст без отступов</h3>
+        <p>Тройные кавычки сохраняют переносы строк. Метод <code>stripMargin()</code> убирает пробелы в начале строки вместе с разделителем <code>|</code>.</p>
+<pre>def text = '''|port=80
+              |debug=on'''
+def config = text.stripMargin()
+assert config == 'port=80\ndebug=on'</pre>
+      </article>
+      <article id="tokenize" data-kind="groovy" data-tags="разделить склеить список split trim tokenize join">
+        <h3>Разделить и собрать строку</h3>
+        <p>Метод <code>tokenize</code> пропускает пустые поля. Здесь <code>trim</code> убирает пробелы у каждого слова, а <code>join</code> добавляет новый разделитель.</p>
+<pre>def raw = 'api,, web, db'
+def tags = raw.tokenize(',')*.trim()
+assert tags.join('/') == 'api/web/db'</pre>
+      </article>
+      <article id="regex-match" data-kind="groovy" data-tags="регулярные выражения совпадение проверка match slashy pattern">
+        <h3>Проверить строку целиком</h3>
+        <p>Оператор <code>==~</code> возвращает <code>boolean</code>. Между косыми чертами в шаблоне <code>\d</code> достаточно одного обратного слеша.</p>
+<pre>def version = 'v3.14'
+assert version ==~ /v\d+\.\d+/
+assert !('tag v3.14' ==~ /v\d+\.\d+/)</pre>
+      </article>
+      <article id="regex-find" data-kind="groovy" data-tags="регулярные выражения поиск найти группа matcher find capture">
+        <h3>Извлечь часть совпадения</h3>
+        <p>Оператор <code>=~</code> создаёт <code>Matcher</code>. После успешного <code>find()</code> группа <code>0</code> содержит всё совпадение, а <code>1</code> — текст в первых скобках.</p>
+<pre>def path = 'GET /users/42'
+def m = path =~ /users\/(\d+)/
+assert m.find()
+assert m.group(1) == '42'</pre>
+      </article>
+      <article id="regex-replace" data-kind="groovy" data-tags="регулярные выражения замена нормализация пробелы replaceAll">
+        <h3>Заменить все совпадения</h3>
+        <p>Заменить каждую группу пробельных символов в заголовке одним дефисом.</p>
+<pre>def title = '  Groovy   Guide  '
+def slug = title.trim()
+    .toLowerCase(Locale.ROOT)
+    .replaceAll(/\s+/, '-')
+assert slug == 'groovy-guide'</pre>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="collections" data-icon="layers" data-color="teal">
+    <h2>Коллекции</h2>
+    <div class="cards">
+      <article id="list" data-kind="groovy" data-tags="list массив список добавить срез индексы диапазон">
+        <h3>Добавить элемент и взять срез</h3>
+        <p>Оператор <code>&lt;&lt;</code> добавляет элемент в исходный список. Отрицательный индекс отсчитывается с конца.</p>
+<pre>def ports = [80, 443]
+ports &lt;&lt; 8080
+assert ports[-1] == 8080
+assert ports[0..1] == [80, 443]</pre>
+      </article>
+      <article id="map" data-kind="groovy" data-tags="map карта словарь ключ значение доступ добавление containsKey">
+        <h3>Прочитать и обновить Map</h3>
+        <p>Обращайтесь к известному ключу через точку. Если ключ хранится в переменной, используйте квадратные скобки.</p>
+<pre>def cfg = [host: 'api', port: 80]
+def key = 'port'
+cfg[key] = 443
+assert cfg.port == 443
+assert !cfg.containsKey('debug')</pre>
+      </article>
+      <article id="map-merge" data-kind="groovy" data-tags="объединить карты map динамический ключ настройки переопределение">
+        <h3>Объединить настройки</h3>
+        <p>Скобки вокруг <code>key</code> подставляют значение переменной. При сложении карт значения справа заменяют одноимённые значения слева.</p>
+<pre>def base = [env: 'dev', port: 80]
+def key = 'env'
+def cfg = base + [(key): 'prod']
+assert cfg.env == 'prod'
+assert cfg.port == 80
+assert base.env == 'dev'</pre>
+      </article>
+      <article id="find" data-kind="groovy" data-tags="поиск выбрать фильтр filter первое все findAll">
+        <h3>Найти первый или все элементы</h3>
+        <p>Метод <code>find</code> вернёт первое совпадение или <code>null</code>. Метод <code>findAll</code> соберёт все подходящие элементы.</p>
+<pre>def codes = [200, 404, 301, 500]
+def failed = { it >= 400 }
+assert codes.find(failed) == 404
+def errors = codes.findAll(failed)
+assert errors == [404, 500]</pre>
+      </article>
+      <article id="collect" data-kind="groovy" data-tags="преобразование список map collect цепочка методов filter">
+        <h3>Отфильтровать и преобразовать</h3>
+        <p>Оставить активных пользователей через <code>findAll</code> и собрать их имена в новый список через <code>collect</code>.</p>
+<pre>def users = [
+    [name: 'Оля', active: true],
+    [name: 'Ира', active: false]
+]
+def names = users
+    .findAll { it.active }
+    .collect { it.name }
+assert names == ['Оля']</pre>
+      </article>
+      <article id="collect-entries" data-kind="groovy" data-tags="map словарь индекс превратить список в карту collectEntries">
+        <h3>Построить карту по списку</h3>
+        <p>Верните из замыкания пару <code>[ключ, значение]</code>. Если ключ повторится, в карте останется последнее значение.</p>
+<pre>def words = ['api', 'data']
+def sizes = words.collectEntries {
+    [it, it.size()]
+}
+assert sizes == [api: 3, data: 4]</pre>
+      </article>
+      <article id="any-every" data-kind="groovy" data-tags="существует любой все хотя бы один предикат проверка">
+        <h3>Проверить условие через any и every</h3>
+        <p>Метод <code>any</code> вернёт <code>true</code>, если условие выполнено хотя бы для одного элемента, а <code>every</code> — если для всех.</p>
+<pre>def ports = [80, 443, 8080]
+assert ports.any { it > 1024 }
+assert ports.every { it in 1..65535 }</pre>
+      </article>
+      <article id="group-by" data-kind="groovy" data-tags="группировка groupBy статистика количество countBy подсчёт">
+        <h3>Сгруппировать и посчитать</h3>
+        <p>Метод <code>groupBy</code> собирает элементы по ключу, а <code>countBy</code> сохраняет только размер каждой группы.</p>
+<pre>def codes = [200, 201, 404]
+def family = { it.intdiv(100) }
+def groups = codes.groupBy(family)
+assert groups[2] == [200, 201]
+def counts = codes.countBy(family)
+assert counts == [2: 2, 4: 1]</pre>
+      </article>
+      <article id="inject" data-kind="groovy" data-tags="reduce fold свёртка агрегирование сумма накопитель">
+        <h3>Свернуть список в одно значение</h3>
+        <p>Первый аргумент <code>inject</code> задаёт начальное значение. Каждый вызов замыкания возвращает новый промежуточный итог.</p>
+<pre>def prices = [100, 250, 50]
+def add = { sum, n -> sum + n }
+assert prices.inject(0, add) == 400</pre>
+      </article>
+      <article id="sort" data-kind="groovy" data-tags="сортировка порядок сравнение spaceship компаратор sorted">
+        <h3>Отсортировать по убыванию</h3>
+        <p>Метод <code>toSorted</code> создаёт копию. Сравнение <code>b &lt;=&gt; a</code> меняет порядок с возрастающего на убывающий.</p>
+<pre>def times = [25, 12, 38]
+def desc = { a, b -> b &lt;=&gt; a }
+def slowest = times.toSorted(desc)
+assert slowest == [38, 25, 12]
+assert times == [25, 12, 38]</pre>
+      </article>
+      <article id="unique" data-kind="groovy" data-tags="убрать повторы дубликаты множество set unique distinct">
+        <h3>Убрать дубликаты</h3>
+        <p>Вызов <code>unique(false)</code> сохраняет исходный список. Если нужен набор уникальных значений, преобразуйте список в <code>Set</code>.</p>
+<pre>def tags = ['api', 'db', 'api']
+def unique = tags.unique(false)
+assert unique == ['api', 'db']
+assert tags.size() == 3
+assert (tags as Set).size() == 2</pre>
+      </article>
+      <article id="map-keys" data-kind="note" data-tags="map gstring hashcode ключ словарь пустая карта список">
+        <h3>Как избежать ошибок с ключами</h3>
+        <p>Пустая карта записывается как <code>[:]</code>, пустой список — <code>[]</code>. У <code>GString</code> и <code>String</code> с одинаковым текстом могут различаться хеш-коды. Перед записью вычисляемого ключа и поиском по нему вызывайте <code>toString()</code>.</p>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="closures" data-icon="braces" data-color="purple">
+    <h2>Замыкания</h2>
+    <div class="cards">
+      <article id="closure-it" data-kind="groovy" data-tags="closure лямбда неявный параметр it функция вызов call">
+        <h3>Вызвать замыкание</h3>
+        <p>Если список параметров опущен, единственный аргумент доступен как <code>it</code>. Запись <code>{ -&gt; … }</code> объявляет замыкание без параметров.</p>
+<pre>def square = { it * it }
+def answer = { -> 42 }
+assert square(5) == 25
+assert square.call(3) == 9
+assert answer() == 42</pre>
+      </article>
+      <article id="closure-args" data-kind="groovy" data-tags="closure аргументы map each ключ значение перебор">
+        <h3>Задать имена параметров</h3>
+        <p>Перечислите параметры перед <code>-&gt;</code>. При обходе карты через <code>each</code> замыкание с двумя параметрами получит ключ и значение.</p>
+<pre>def ports = [http: 80, https: 443]
+ports.each { protocol, port ->
+    println "$protocol → $port"
+}</pre>
+      </article>
+      <article id="capture" data-kind="groovy" data-tags="closure область видимости захват переменных состояние счётчик">
+        <h3>Сохранить состояние между вызовами</h3>
+        <p>Замыкание может менять переменные из внешней области видимости. Каждый вызов <code>counter()</code> создаёт отдельный счётчик.</p>
+<pre>def counter() {
+    def n = 0
+    return { -> ++n }
+}
+def next = counter()
+assert next() == 1
+assert next() == 2</pre>
+      </article>
+      <article id="trailing-closure" data-kind="groovy" data-tags="closure аргумент callback trailing блок dsl метод">
+        <h3>Передать блок в метод</h3>
+        <p>Последний аргумент-замыкание можно вынести за круглые скобки. Метод сам решает, когда вызвать переданный блок.</p>
+<pre>def repeat(int n, Closure action) {
+    n.times { action(it) }
+}
+def ids = []
+repeat(2) { i -> ids &lt;&lt; "job-$i" }
+assert ids == ['job-0', 'job-1']</pre>
+      </article>
+      <article id="method-pointer" data-kind="groovy" data-tags="closure ссылка на метод pointer collect функция">
+        <h3>Получить замыкание из метода</h3>
+        <p>Оператор <code>.&amp;</code> создаёт ссылку на метод в виде замыкания. Её можно передать в <code>collect</code> для обработки каждого элемента.</p>
+<pre>def parse = Integer.&amp;parseInt
+def raw = ['80', '443']
+def ports = raw.collect(parse)
+assert ports == [80, 443]</pre>
+      </article>
+      <article id="curry" data-kind="groovy" data-tags="closure каррирование частичное применение аргумент функция">
+        <h3>Зафиксировать аргумент</h3>
+        <p>Метод <code>curry</code> подставляет аргументы слева и возвращает новое замыкание. Для подстановки справа есть <code>rcurry</code>.</p>
+<pre>def tag = { env, app ->
+    "$env/$app"
+}
+def prod = tag.curry('prod')
+assert prod('api') == 'prod/api'
+assert prod('web') == 'prod/web'</pre>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="classes" data-icon="mesh" data-color="indigo">
+    <h2>Методы и классы</h2>
+    <div class="cards">
+      <article id="methods" data-kind="groovy" data-tags="функция метод return возвращаемое значение аргументы по умолчанию">
+        <h3>Задать параметр по умолчанию</h3>
+        <p>Метод может вернуть значение последнего выражения без <code>return</code>. При вызове второй аргумент можно пропустить.</p>
+<pre>String addr(host, port = 80) {
+    "$host:$port"
+}
+assert addr('api') == 'api:80'
+assert addr('api', 443) == 'api:443'</pre>
+      </article>
+      <article id="properties" data-kind="groovy" data-tags="объект свойства getter setter конструктор именованные аргументы">
+        <h3>Создать объект со свойствами</h3>
+        <p>Для свойства без модификатора доступа Groovy создаёт методы чтения и записи. Именованные аргументы позволяют задать значения при создании объекта.</p>
+<pre>class Server {
+    String host
+    int port = 80
+}
+def api = new Server(host: 'api')
+api.port = 443
+assert api.getPort() == 443</pre>
+      </article>
+      <article id="with-tap" data-kind="groovy" data-tags="делегирование delegate dsl конфигурация объект with tap">
+        <h3>Настроить объект и вернуть его</h3>
+        <p>Метод <code>tap</code> возвращает сам объект, а <code>with</code> по умолчанию возвращает результат блока. Внутри блока можно вызывать методы объекта без префикса.</p>
+<pre>def buf = new StringBuilder()
+def text = buf.tap {
+    append('api')
+    append(':443')
+}
+def size = text.with { length() }
+assert size == 7</pre>
+      </article>
+      <article id="immutable" data-kind="groovy" data-tags="аннотация immutable неизменяемый объект dto equals hashCode">
+        <h3>Описать неизменяемое значение</h3>
+        <p>Аннотация <code>@Immutable</code> добавляет конструкторы и сравнение по свойствам. Созданной точке нельзя присвоить новые координаты.</p>
+<pre>import groovy.transform.Immutable
+
+@Immutable
+class Point {
+    int x, y
+}
+def p = new Point(2, 3)
+assert p == new Point(x: 2, y: 3)</pre>
+      </article>
+      <article id="trait" data-kind="groovy" data-tags="примесь trait интерфейс реализация наследование implements">
+        <h3>Переиспользовать метод через trait</h3>
+        <p>Добавьте реализацию в <code>trait</code> и подключите её к классу через <code>implements</code>. Класс может использовать несколько таких примесей.</p>
+<pre>trait Labelled {
+    String label() {
+        getClass().simpleName
+    }
+}
+class Job implements Labelled {}
+assert new Job().label() == 'Job'</pre>
+      </article>
+      <article id="static-checks" data-kind="note" data-tags="компиляция типизация аннотации typechecked compilestatic проверка типов">
+        <h3>@TypeChecked и @CompileStatic</h3>
+        <p><code>@TypeChecked</code> проверяет типы при компиляции и сохраняет динамический вызов методов. <code>@CompileStatic</code> дополнительно связывает вызовы статически. Обе аннотации находятся в <code>groovy.transform</code> и применяются к классу или отдельному методу.</p>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="files" data-icon="file" data-color="teal">
+    <h2>Файлы и JSON</h2>
+    <div class="cards">
+      <article id="read-file" data-kind="groovy" data-tags="прочитать файл кодировка utf-8 текст getText readLines file">
+        <h3>Прочитать файл целиком</h3>
+        <p>Откройте <code>app.log</code> из текущего каталога. Метод <code>getText</code> загрузит содержимое в строку, а <code>readLines</code> вернёт список строк.</p>
+<pre>def log = new File('app.log')
+def text = log.getText('UTF-8')
+println text.take(200)</pre>
+      </article>
+      <article id="each-line" data-kind="groovy" data-tags="лог файл искать построчно чтение номер строки eachLine">
+        <h3>Найти ошибки в большом файле</h3>
+        <p>Обработать <code>app.log</code> построчно без загрузки всего файла в память. Второй параметр замыкания — номер строки, начиная с единицы.</p>
+<pre>def log = new File('app.log')
+log.eachLine('UTF-8') { line, n ->
+    if (line.contains('ERROR')) {
+        println "$n: $line"
+    }
+}</pre>
+      </article>
+      <article id="write-file" data-kind="groovy" data-tags="файл запись создать дополнить кодировка временный append write">
+        <h3>Записать и дописать текст</h3>
+        <p>Метод <code>write</code> заменяет содержимое, <code>append</code> добавляет текст в конец. В примере временный файл удалится при штатном завершении JVM.</p>
+<pre>def file = File.createTempFile(
+    'run-', '.log'
+)
+file.deleteOnExit()
+file.write("start\n", 'UTF-8')
+file.append("done\n", 'UTF-8')
+def lines = file.readLines('UTF-8')
+assert lines == ['start', 'done']</pre>
+      </article>
+      <article id="parse-json" data-kind="groovy" data-tags="jsonslurper десериализация разбор чтение parseText массив объекты">
+        <h3>Разобрать JSON в объекты Groovy</h3>
+        <p>Метод <code>parseText</code> превращает JSON-объекты в карты, а массивы — в списки. К значениям можно обращаться по имени ключа и индексу.</p>
+<pre>import groovy.json.JsonSlurper
+
+def raw = '{"servers":[{"port":443}]}'
+def parser = new JsonSlurper()
+def data = parser.parseText(raw)
+assert data.servers[0].port == 443</pre>
+      </article>
+      <article id="write-json" data-kind="groovy" data-tags="сериализация преобразовать map jsonoutput toJson prettyPrint отступы">
+        <h3>Преобразовать карту в JSON</h3>
+        <p>Для отправки данных используйте компактную строку из <code>toJson</code>. Для чтения в консоли добавьте отступы через <code>prettyPrint</code>.</p>
+<pre>import groovy.json.JsonOutput
+
+def config = [host: 'api', port: 443]
+def json = JsonOutput.toJson(config)
+println JsonOutput.prettyPrint(json)</pre>
+      </article>
+      <article id="json-module" data-kind="note" data-tags="установка зависимости gradle maven groovy-json unable to resolve class">
+        <h3>Где взять модуль groovy-json</h3>
+        <p>В полном дистрибутиве Groovy модуль уже есть. Если в проекте подключено только ядро, добавьте зависимость <code>org.apache.groovy:groovy-json</code> той же версии, что и <code>org.apache.groovy:groovy</code>.</p>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="errors" data-icon="bug" data-color="rose">
+    <h2>Проверки и ошибки</h2>
+    <div class="cards">
+      <article id="assert" data-kind="groovy" data-tags="power assert тест отладка проверка утверждение">
+        <h3>Проверить ожидаемый результат</h3>
+        <p>В Groovy проверки <code>assert</code> работают без флага JVM <code>-ea</code>. При ошибке Groovy покажет значения частей выражения.</p>
+<pre>def ports = [80, 443, 8080]
+assert ports.count { it > 1024 } == 1</pre>
+      </article>
+      <article id="exception" data-kind="groovy" data-tags="try catch исключение перехват NumberFormatException обработка">
+        <h3>Перехватить ошибку преобразования</h3>
+        <p>Обработайте <code>NumberFormatException</code> при разборе числа. Другие ошибки по-прежнему дойдут до вызывающего кода.</p>
+<pre>int parsePort(String text) {
+    try {
+        return text.toInteger()
+    } catch (NumberFormatException e) {
+        return 80
+    }
+}
+assert parsePort('auto') == 80</pre>
+      </article>
+      <article id="throw" data-kind="groovy" data-tags="исключение проверка входные данные fail fast validation аргументы">
+        <h3>Отклонить неверный аргумент</h3>
+        <p>Если порт выходит за допустимые для подключения границы, выбросите исключение с полученным значением.</p>
+<pre>void checkPort(int port) {
+    if (!(port in 1..65535)) {
+        throw new IllegalArgumentException(
+            "Недопустимый порт: $port"
+        )
+    }
+}
+checkPort(443)</pre>
+      </article>
+      <article id="missing-method" data-kind="note" data-tags="ошибка вызов метод аргументы типы No signature of method">
+        <h3>Как читать MissingMethodException</h3>
+        <p>Посмотрите в сообщении класс объекта, имя метода и фактические типы аргументов. Сравните их с вариантами в <code>Possible solutions</code>. Например, <code>'42'</code> — строка. Если метод ждёт <code>int</code>, сначала вызовите <code>toInteger()</code>.</p>
+      </article>
+    </div>
+  </section>
+  <footer>
+    <span>Apache Groovy 5+</span>
+    <a href="https://groovy.apache.org/download.html" target="_blank" rel="noopener">Установка Groovy</a>
+    <a href="https://groovy-lang.org/syntax.html" target="_blank" rel="noopener">Синтаксис</a>
+    <a href="https://groovy-lang.org/operators.html" target="_blank" rel="noopener">Операторы</a>
+    <a href="https://groovy-lang.org/closures.html" target="_blank" rel="noopener">Замыкания</a>
+    <a href="https://groovy-lang.org/processing-json.html" target="_blank" rel="noopener">Работа с JSON</a>
+  </footer>
+</main>
+</div>
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title">Горячие клавиши</h2>
+  <form method="dialog"><button class="icon-button" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-close"/></svg></button></form>
+  <dl>
+    <div><dt>Поиск</dt><dd><kbd>/</kbd> или <kbd id="key-hint">Ctrl K</kbd></dd></div>
+    <div><dt>Очистить поиск или закрыть</dt><dd><kbd>Esc</kbd></dd></div>
+    <div><dt>Печать выборки</dt><dd><kbd id="key-print">Ctrl P</kbd></dd></div>
+    <div><dt>Горячие клавиши</dt><dd><kbd>?</kbd></dd></div>
+  </dl>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="../assets/sheet.js"></script>
+</body>
+</html>

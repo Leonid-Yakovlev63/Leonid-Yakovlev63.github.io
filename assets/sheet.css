@@ -121,7 +121,14 @@ h1 span { color: var(--color-accent) }
 .art svg { width: 100%; height: auto; display: block }
 img.art { height: auto }
 [data-theme=dark] img.art { filter: brightness(.83) hue-rotate(15deg) }
-[data-sheet=kubernetes] .intro-text { max-width: 65%; text-wrap: balance }
+:is([data-sheet=kubernetes], [data-sheet=groovy]) .intro-text { max-width: 65%; text-wrap: balance }
+[data-sheet=groovy] .art {
+  width: min(52%, 378px);
+  max-height: 100%;
+  top: 50%;
+  right: 3%;
+  mask-image: radial-gradient(ellipse 52% 55% at 48% 50%, black 82%, transparent 100%);
+}
 .filters { display: flex; align-items: center; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--color-border); margin-bottom: 29px }
 .tabs { display: flex; gap: clamp(12px,2.1vw,36px) }
 .tab, .small-action { display: flex; align-items: center; gap: 8px; font-weight: 540; font-size: .925rem; white-space: nowrap; line-height: 1.45; color: var(--color-text-muted) }
@@ -172,6 +179,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--color-text); 
 .copy .icon { width: 17px; height: 17px }
 .copy:hover { background: var(--color-surface); box-shadow: var(--shadow) }
 .copy.done { color: var(--color-success) }
+@media screen {
+  [data-kind=groovy] .snippet { padding-right: 14px }
+  [data-kind=groovy] pre::before { content: ''; float: right; width: 31px; height: 24px }
+}
 [data-kind=yaml] .snippet { margin: 0; padding: 13px 15px; display: block; flex: 1 }
 [data-kind=yaml] pre { font-size: .834rem; white-space: pre; overflow-x: auto; padding-top: 10px; scrollbar-width: thin }
 .language { font: 550 .75rem/1.5 'Sheet Sans',sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--color-text-muted) }
@@ -278,7 +289,8 @@ dd { display: flex; gap: 5px; align-items: center }
   .intro-text { padding-block: 21px }
   .art { width: 66%; right: -9%; top: 54% }
   .intro p { max-width: 56vw; font-size: .875rem }
-  [data-sheet=kubernetes] .intro-text { max-width: 60% }
+  :is([data-sheet=kubernetes], [data-sheet=groovy]) .intro-text { max-width: 60% }
+  [data-sheet=groovy] .art { width: min(62%, 287px); right: -4% }
   h1 { font-size: clamp(1.4rem,6.1vw,1.9rem) }
   .filters { gap: 3px }
   .tab { font-size: .86rem; padding-block: 10px 13px }
