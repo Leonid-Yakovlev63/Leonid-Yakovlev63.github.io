@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" preserveAspectRatio="xMaxYMax meet" fill="none">
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#98c3ff" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#87bdff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sail" x2=".95" y2="1">
+      <stop stop-color="#8ecbff"/>
+      <stop offset=".54" stop-color="#3b87ff"/>
+      <stop offset="1" stop-color="#1b4ae0"/>
+    </linearGradient>
+    <linearGradient id="jib" x2=".9" y2="1">
+      <stop stop-color="#9ad5ff"/>
+      <stop offset="1" stop-color="#468afb"/>
+    </linearGradient>
+    <linearGradient id="hull" x2=".7" y2="1">
+      <stop stop-color="#357bff"/>
+      <stop offset="1" stop-color="#1533ad"/>
+    </linearGradient>
+    <linearGradient id="water" x2="1" y2=".2">
+      <stop stop-color="#b9ddff"/>
+      <stop offset=".54" stop-color="#80b7ff"/>
+      <stop offset="1" stop-color="#4f88fc"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".48" stop-color="white"/>
+    </linearGradient>
+    <mask id="sea"><rect width="640" height="320" fill="url(#fade)"/></mask>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#6996f1" opacity=".38"/>
+    </pattern>
+    <path id="star" d="M0-9Q1-1 8 0 1 1 0 9-1 1-8 0-1-1 0-9Z"/>
+    <path id="swell" d="M-20 240C150 136 235 337 428 260S661 173 715 181"/>
+    <path id="crest" d="M-10 294C195 324 202 205 407 263S598 296 676 254"/>
+  </defs>
+  <ellipse cx="418" cy="210" rx="340" ry="218" fill="url(#sky)"/>
+  <g mask="url(#sea)">
+    <path d="M62 272V170L350 10H640V290Z" fill="url(#dots)"/>
+    <circle cx="393" cy="172" r="121" fill="#fff" opacity=".28"/>
+    <circle cx="393" cy="172" r="140" stroke="#719ff3" stroke-opacity=".6" stroke-dasharray="3 7"/>
+    <path d="M180 190Q240 36 405 129T662 55" stroke="#6497f7" stroke-dasharray="4 6" opacity=".7"/>
+    <g fill="#6495f6">
+      <use href="#star" x="262" y="75"/>
+      <use href="#star" x="542" y="143"/>
+      <circle cx="169" cy="120" r="2.5"/><circle cx="297" cy="153" r="3"/>
+      <circle cx="487" cy="69" r="4"/><circle cx="593" cy="92" r="2.5"/>
+    </g>
+    <g fill="#fff">
+      <use href="#star" x="325" y="113"/>
+      <use href="#star" x="514" y="191"/>
+      <use href="#star" x="578" y="61"/>
+    </g>
+    <path d="M0 213C181 297 253 161 398 217S560 228 662 163V320H0Z" fill="url(#water)" opacity=".34"/>
+    <path d="M0 227C181 300 237 180 393 232S541 218 665 188V320H0Z" fill="url(#water)" opacity=".45"/>
+    <g transform="translate(305 40)">
+      <path d="M91 0 0 152 91 133Z" fill="url(#sail)"/>
+      <path d="M91 0 56 140.4 91 133Z" fill="#184ad5" opacity=".62"/>
+      <path d="M100 40V133L152 152Z" fill="url(#jib)"/>
+      <path d="M100 40 122 141 100 133Z" fill="#346eed"/>
+      <path d="M-5 163 95 142 158 163 95 196Z" fill="url(#hull)"/>
+      <path d="M95 142V196L158 163Z" fill="#2656e5"/>
+      <path d="M-5 163 95 142 158 163 95 169Z" fill="#588fff" opacity=".55"/>
+    </g>
+    <path d="M-20 240C150 136 235 337 428 260S661 173 715 181V340H-20Z" fill="url(#water)" opacity=".79"/>
+    <g stroke="white" opacity=".63">
+      <use href="#swell" stroke-width="2"/><use href="#swell" y="6"/><use href="#swell" y="12"/>
+      <use href="#swell" y="18"/><use href="#swell" y="24"/><use href="#swell" y="30"/>
+    </g>
+    <path d="M-10 294C195 324 202 205 407 263S598 296 676 254V340H-10Z" fill="url(#water)"/>
+    <g stroke="#e1f4ff" opacity=".76">
+      <use href="#crest" stroke-width="2"/><use href="#crest" y="7"/><use href="#crest" y="14"/>
+      <use href="#crest" y="21"/><use href="#crest" y="28"/><use href="#crest" y="35"/>
+    </g>
+    <path d="M12 330C231 259 340 350 506 268Q593 227 679 228V330Z" fill="url(#water)" opacity=".81"/>
+    <path d="M12 330C231 259 340 350 506 268Q593 227 679 228" stroke="#e2f6ff" stroke-width="2"/>
+  </g>
+</svg>
