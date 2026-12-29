@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sail" viewBox="0 0 46 52"><path fill="currentColor" d="M27 1 4 39l23-5zM30 13v21l12 5zM3 42l25-5 15 5-15 9z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16.2 16.2 4.8 4.8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4.6v14C6 18 9 18 12 20c3-2 6-2 10-1.4v-14C18 4 15 4 12 6v14"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 18H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17.5 11h.5"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><path d="M8 15 5 12C8 6 14 2 21 3c1 7-3 13-9 16l-3-3zM6 11l-4-.4L5 7l4.4-.7M13 18l.4 4 3.6-3 .7-4.4M5 16q-2 1-2.5 5.5Q7 21 8 19"/><circle cx="15" cy="9" r="2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18.5" r="2.5"/><circle cx="5" cy="5.5" r="2.5"/><circle cx="19" cy="5.5" r="2.5"/><path d="M5 8v8m0 0c2-7 14 0 14-8"/></symbol>
+  <symbol id="i-gateway" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 21V7h8v14M13 14h.1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5c2 1.5 6 3.1 9 3.5v5c0 5-4 9-9 11-5-2-9-6-9-11V6c3-.4 7-2 9-3.5ZM8.5 12l2.4 2.4 4.7-5"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h4.5L10 3l4 18 3.5-9H22"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="6" y="7" width="12" height="14" rx="6"/><path d="M9 7V6a3 3 0 0 1 6 0v1M6.5 11 3 9V7m3 7H2m4.5 3L3 19v2m14.5-10L21 9V7m-3 7h4m-4.5 3 3.5 2v2m-9-7v7M8 3l1.5 1.4M16 3l-1.5 1.4"/></symbol>
+  <symbol id="i-mesh" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.6L5 21Z"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5zM13 2v7h7M8.5 13h7M8.5 17h5"/></symbol>
+  <symbol id="i-fold" viewBox="0 0 24 24"><path d="M5 3h14m-7 7L8 6m4 4 4-4M5 21h14m-7-7 4 4m-4-4-4 4"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M5 3h14M8 10l4-4 4 4M5 21h14M8 14l4 4 4-4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H5a2 2 0 0 0-2 2v9a1.5 1.5 0 0 0 1.5 1.5H5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+  <symbol id="i-storage" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3.5"/><path d="M3.5 5v14a8.5 3.5 0 0 0 17 0V5m-17 7a8.5 3.5 0 0 0 17 0"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</svg>

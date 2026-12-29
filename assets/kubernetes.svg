@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" preserveAspectRatio="xMaxYMax meet" fill="none">
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".43" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="horizon"><rect width="640" height="320" fill="url(#fade)"/></mask>
+    <radialGradient id="sky">
+      <stop stop-color="#72aeff" stop-opacity=".63"/>
+      <stop offset="1" stop-color="#9bc7ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x2=".7" y2="1">
+      <stop stop-color="#b5deff" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#488dff" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="tile" x2=".9" y2=".4">
+      <stop stop-color="#acd9ff"/>
+      <stop offset=".48" stop-color="#80b5ff"/>
+      <stop offset=".52" stop-color="#5696fe"/>
+      <stop offset="1" stop-color="#3976e6"/>
+    </linearGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#6996f1" opacity=".42"/>
+    </pattern>
+    <pattern id="grid" width="112" height="56" patternUnits="userSpaceOnUse">
+      <path d="M0 28 56 0 112 28 56 56Z" stroke="#fff" stroke-opacity=".48"/>
+    </pattern>
+    <path id="plane" d="M-50 320 244 173 340 221 556 113 730 200V330H-50Z"/>
+    <path id="star" d="M0-9Q1-1 8 0 1 1 0 9-1 1-8 0-1-1 0-9Z"/>
+    <g id="platform" stroke="#eff8ff" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-114 0v9q0 3 6 6L-8 65q8 4 16 0l100-50q6-3 6-6V0Z" fill="url(#tile)"/>
+      <path d="M-108-6-8-56q8-4 16 0L108-6q12 6 0 12L8 56q-8 4-16 0L-108 6q-12-6 0-12Z" fill="#d2eaff"/>
+    </g>
+    <linearGradient id="blue" x2=".8" y2="1">
+      <stop stop-color="#75baff"/>
+      <stop offset=".46" stop-color="#347df9"/>
+      <stop offset="1" stop-color="#1b4ad7"/>
+    </linearGradient>
+    <path id="badge" d="M-7-100.6Q0-104 7-100.6L74.3-68.2Q81.3-64.8 83-57.2L99.6 15.5Q101.4 23.1 96.5 29.2L50 87.6Q45.1 93.7 37.3 93.7H-37.3Q-45.1 93.7-50 87.6L-96.5 29.2Q-101.4 23.1-99.6 15.5L-83-57.2Q-81.3-64.8-74.3-68.2Z"/>
+    <g id="helm">
+      <use href="#badge" y="6" fill="#2044bd"/>
+      <use href="#badge" fill="url(#blue)"/>
+      <path d="M0-102.3 83-57.2 99.6 15.5 0 0-99.6 15.5-83-57.2Z" fill="#a2d7ff" opacity=".12"/>
+      <path d="M-98.8 25 0 0l44 92Q42 93.7 37.3 93.7H-37.3Q-45.1 93.7-50 87.6Z" fill="#1040c4" opacity=".13"/>
+      <g fill="#fff">
+        <circle r="61" fill="none" stroke="#fff" stroke-width="11"/>
+        <path id="spoke" d="M-8-15Q-4-38-4-50L-4.5-78a4.5 4.5 0 0 1 9 0L4-50Q4-38 8-15Z"/>
+        <use href="#spoke" transform="rotate(51.429)"/>
+        <use href="#spoke" transform="rotate(102.857)"/>
+        <use href="#spoke" transform="rotate(154.286)"/>
+        <use href="#spoke" transform="rotate(205.714)"/>
+        <use href="#spoke" transform="rotate(257.143)"/>
+        <use href="#spoke" transform="rotate(308.571)"/>
+        <circle r="13.5" stroke="#fff" stroke-width="12" fill="none"/>
+      </g>
+    </g>
+    <g id="node" stroke-linejoin="round" stroke-width="1.25" stroke="#edf6ff">
+      <path d="M-25-14 0-28 25-14 0 0Z" fill="#c5e5ff"/>
+      <path d="M-25-14 0 0v29l-25-14Z" fill="#75b7ff"/>
+      <path d="M25-14 0 0v29l25-14Z" fill="#3777ed"/>
+    </g>
+  </defs>
+  <g mask="url(#horizon)">
+    <ellipse cx="409" cy="199" rx="340" ry="225" fill="url(#sky)"/>
+    <path d="M80 270V142L330 9H640V285Z" fill="url(#dots)"/>
+    <circle cx="392" cy="147" r="119" fill="#fff" opacity=".29"/>
+    <circle cx="392" cy="147" r="136" stroke="#709ef0" stroke-dasharray="3 7" opacity=".66"/>
+    <use href="#plane" fill="url(#floor)"/>
+    <use href="#plane" fill="url(#grid)"/>
+    <g stroke="#689df7" stroke-width="1.5" stroke-dasharray="4 5">
+      <path d="M83 171 240 92 392 168 576 76 682 129"/>
+      <path d="M92 310 203 254 203 194 392 100 567 188 567 254 690 316"/>
+      <path d="M238 93V46M567 77V42"/>
+    </g>
+    <g stroke="#fff" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M43 280 204 199 392 293 567 205 661 252"/>
+      <path d="M204 199 259 171 392 238 571 149 637 182"/>
+      <path d="M238 93V161L392 238 567 150V80"/>
+      <path d="M236 328 392 250 567 338"/>
+    </g>
+    <g fill="#5291f7" stroke="#fff" stroke-width="2">
+      <circle cx="259" cy="171" r="5"/><circle cx="513" cy="177" r="5"/>
+      <circle cx="276" cy="235" r="5"/><circle cx="501" cy="238" r="5"/>
+      <circle cx="567" cy="150" r="5"/><circle cx="238" cy="161" r="5"/>
+    </g>
+    <g transform="translate(392 223)">
+      <use href="#platform" y="12" opacity=".38"/>
+      <use href="#platform"/>
+      <path d="M-91 0 0-45 91 0 0 45Z" stroke="#fff" stroke-width="2"/>
+      <ellipse rx="67" ry="12" fill="#4a91f1" opacity=".28"/>
+    </g>
+    <use href="#node" transform="translate(238 88) scale(.71)"/>
+    <use href="#node" transform="translate(566 81) scale(.87)"/>
+    <use href="#node" transform="translate(204 187)"/>
+    <use href="#node" transform="translate(567 193) scale(1.13)"/>
+    <use href="#helm" transform="translate(392 130) scale(.93)"/>
+    <g fill="#638ef2">
+      <use href="#star" x="294" y="57"/><use href="#star" x="524" y="122"/>
+      <circle cx="477" cy="47" r="3.5"/><circle cx="285" cy="141" r="3"/>
+      <circle cx="168" cy="98" r="3"/><circle cx="596" cy="127" r="2.5"/>
+    </g>
+    <g fill="#fff">
+      <use href="#star" x="271" y="121"/><use href="#star" x="506" y="70"/>
+      <use href="#star" x="609" y="170"/><use href="#star" x="226" y="263"/>
+    </g>
+  </g>
+</svg>

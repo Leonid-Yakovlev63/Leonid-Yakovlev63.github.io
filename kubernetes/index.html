@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ru" data-sheet="kubernetes">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Шпаргалка по Kubernetes на русском языке. Команды kubectl, примеры YAML для Deployment и Service, управление доступом и диагностика подов.">
+  <title>Kubernetes Cheat Sheet — шпаргалка по Kubernetes</title>
+  <link rel="icon" href="../assets/kubernetes-logo.svg">
+  <script src="../assets/settings.js"></script>
+  <link rel="stylesheet" href="../assets/sheet.css">
+</head>
+<body id="top">
+<a class="skip a11y" href="#content">Перейти к шпаргалке</a>
+<header class="top">
+  <button class="icon-button" id="menu" aria-label="Разделы" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-menu"/></svg></button>
+  <a class="brand" href="#top" aria-label="Kubernetes 1.38, в начало"><img class="logo" src="../assets/kubernetes-logo.svg" alt="">Kubernetes<span class="version">v1.38</span></a>
+  <div class="top-inner">
+    <div class="search" role="search">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-search"/></svg>
+      <input id="query" type="search" autocomplete="off" spellcheck="false" aria-label="Поиск по шпаргалке" placeholder="Поиск по командам и ресурсам…" aria-keyshortcuts="Control+k Meta+k /">
+      <kbd id="shortcut" aria-hidden="true">Ctrl K</kbd>
+      <button class="icon-button" id="clear" hidden aria-label="Очистить поиск"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-close"/></svg></button>
+    </div>
+    <div class="tools">
+      <a class="docs" href="https://kubernetes.io/docs/" target="_blank" rel="noopener" aria-label="Открыть документацию Kubernetes"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-book"/></svg><span>Документация</span><svg class="icon external" aria-hidden="true"><use href="../assets/icons.svg#i-link"/></svg></a>
+      <span class="divider"></span>
+      <button class="icon-button" id="print" aria-label="Печать или сохранение в PDF" title="Печать или сохранение в PDF"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-printer"/></svg></button>
+      <button class="icon-button" id="theme" aria-label="Тёмная тема"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="shade"></div>
+<aside id="sidebar" class="sidebar" aria-label="Навигация">
+  <p class="side-label">Разделы</p>
+  <nav aria-label="Разделы шпаргалки" id="nav"></nav>
+  <div class="nav-rule"></div>
+  <button class="nav-item" id="favorites" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-bookmark"/></svg>Избранное<span class="count">0</span></button>
+  <div class="rail-bottom">
+    <button class="nav-item" id="keys" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-keyboard"/></svg>Горячие клавиши<kbd>?</kbd></button>
+  </div>
+</aside>
+<div class="page">
+<main id="content">
+  <div class="intro">
+    <div class="intro-text">
+      <h1><span>Kubernetes</span> Cheat Sheet</h1>
+      <p>Команды kubectl и примеры манифестов YAML</p>
+    </div>
+    <img class="art" src="../assets/kubernetes-header.svg" alt="" width="640" height="220">
+  </div>
+  <div class="filters">
+    <div class="tabs" role="group" aria-label="Формат">
+      <button class="tab" data-filter="all" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-grid"/></svg>Все</button>
+      <button class="tab" data-filter="command" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-terminal"/></svg>Команды</button>
+      <button class="tab" data-filter="yaml" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-file"/></svg>YAML</button>
+      <button class="tab" data-filter="note" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-book"/></svg>Справка</button>
+    </div>
+    <button class="small-action" id="fold" aria-label="Свернуть всё"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-fold"/></svg><span>Свернуть всё</span></button>
+  </div>
+  <div class="state" hidden><span role="status" id="results"></span><button id="reset">Сбросить</button></div>
+  <div class="empty" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-search"/></svg><h2></h2><p></p><button>Показать всё</button></div>
+  <section class="topic" id="start" data-icon="start">
+    <h2>Быстрый старт</h2>
+    <div class="cards">
+      <article id="current-context" data-tags="кластер подключение kubeconfig контекст">
+        <h3>Текущий контекст</h3>
+        <p>Узнать имя контекста, который использует kubectl.</p>
+        <pre>kubectl config current-context</pre>
+      </article>
+      <article id="version" data-tags="клиент сервер версия kubernetes k8s">
+        <h3>Версии клиента и сервера</h3>
+        <p>Сравнить версии kubectl и API-сервера кластера.</p>
+        <pre>kubectl version</pre>
+      </article>
+      <article id="cluster-info" data-tags="адрес api server control plane подключение">
+        <h3>Адрес кластера</h3>
+        <p>Узнать адрес API-сервера и доступных системных сервисов.</p>
+        <pre>kubectl cluster-info</pre>
+      </article>
+      <article id="nodes" data-tags="узлы ноды статус ready notready kubelet ip">
+        <h3>Состояние узлов</h3>
+        <p>Посмотреть статус, IP-адреса и версию kubelet на каждом узле.</p>
+        <pre>kubectl get nodes -o wide</pre>
+      </article>
+      <article id="namespaces" data-tags="namespace ns неймспейсы список">
+        <h3>Пространства имён</h3>
+        <p>Проверить, есть ли в кластере пространство имён <code>demo</code>.</p>
+        <pre>kubectl get namespaces</pre>
+      </article>
+      <article id="pods" data-tags="поды все пространства имён список all namespaces статус po">
+        <h3>Все поды кластера</h3>
+        <p>Сравнить готовность подов и число их перезапусков.</p>
+        <pre>kubectl get pods -A</pre>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="contexts" data-icon="terminal" data-color="purple">
+    <h2>Контексты</h2>
+    <div class="cards">
+      <article id="contexts-list" data-tags="kubeconfig профиль кластеры список пользователь">
+        <h3>Доступные контексты</h3>
+        <p>Для каждого контекста показать кластер, пользователя и пространство имён. Звёздочка отмечает текущий контекст.</p>
+        <pre>kubectl config get-contexts</pre>
+      </article>
+      <article id="contexts-switch" data-tags="kubeconfig сменить кластер переключение">
+        <h3>Переключить контекст</h3>
+        <p>Замените <code>minikube</code> именем из списка. Выбор сохранится в kubeconfig и повлияет на следующие команды.</p>
+        <pre>kubectl config use-context minikube</pre>
+      </article>
+      <article id="create-namespace" data-tags="создание пространство имён ns неймспейс">
+        <h3>Создать namespace для примеров</h3>
+        <p>Создать <code>demo</code> в выбранном кластере. Пропустите этот шаг, если такое пространство уже есть.</p>
+        <pre>kubectl create namespace demo</pre>
+      </article>
+      <article id="default-namespace" data-tags="kubeconfig пространство имён по умолчанию default ns">
+        <h3>Выбрать namespace по умолчанию</h3>
+        <p>Сохранить <code>demo</code> в текущем контексте. Для разового выбора достаточно добавить <code>-n demo</code> к команде.</p>
+        <pre>kubectl config set-context --current --namespace=demo</pre>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="manifests" data-icon="mesh" data-color="indigo">
+    <h2>Манифесты</h2>
+    <div class="cards">
+      <article id="deployment" data-kind="yaml" data-tags="развёртывание поды реплики контейнеры пробы лимиты деплой">
+        <h3>Deployment · две реплики nginx</h3>
+        <p>Сохраните как <code>web.yaml</code>. После применения в <code>demo</code> появятся два пода с меткой <code>app=web</code> и проверкой готовности по HTTP.</p>
+<pre>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable-alpine
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 128Mi</pre>
+      </article>
+      <article id="service" data-kind="yaml" data-tags="сеть сервис порт балансировка svc селектор">
+        <h3>Service · доступ внутри кластера</h3>
+        <p>Добавьте в <code>web.yaml</code> после строки <code>---</code>. Сервис выберет поды по метке <code>app=web</code> и направит трафик на их порт <code>http</code>.</p>
+<pre>apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: demo
+spec:
+  type: ClusterIP
+  selector:
+    app: web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http</pre>
+      </article>
+      <article id="dry-run" data-tags="yaml проверка валидация API server">
+        <h3>Проверить YAML на сервере</h3>
+        <p>Проверить манифесты без сохранения изменений. Пространство имён <code>demo</code> уже должно существовать.</p>
+        <pre>kubectl apply --dry-run=server -f web.yaml</pre>
+      </article>
+      <article id="diff" data-tags="сравнение изменения разница yaml">
+        <h3>Посмотреть изменения</h3>
+        <p>Сравнить будущую конфигурацию с текущей. Код выхода <code>1</code> означает, что есть различия, код выше <code>1</code> указывает на ошибку.</p>
+        <pre>kubectl diff -f web.yaml</pre>
+      </article>
+      <article id="apply" data-tags="применение yaml развернуть приложение создание обновление">
+        <h3>Применить манифесты</h3>
+        <p>Создать или обновить объекты из файла. Перед применением проверьте контекст и результат <code>diff</code>.</p>
+        <pre>kubectl apply -f web.yaml</pre>
+      </article>
+      <article id="live-yaml" data-tags="экспорт конфигурация получить объект деплой">
+        <h3>Получить текущий YAML</h3>
+        <p>Посмотреть Deployment из кластера вместе с полями, которые заполнил сервер, и текущим статусом.</p>
+        <pre>kubectl get deployment web -n demo -o yaml</pre>
+      </article>
+      <article id="generate-yaml" data-tags="генерация шаблон создать yaml локально">
+        <h3>Сгенерировать заготовку Deployment</h3>
+        <p>Вывести минимальный манифест в терминал без создания объекта в кластере. Проверку готовности и лимиты можно добавить вручную.</p>
+        <pre>kubectl create deployment preview -n demo --image=nginx:stable-alpine --dry-run=client -o yaml</pre>
+      </article>
+      <article id="delete-manifests" data-tags="очистка удаление убрать приложение">
+        <h3>Удалить ресурсы из файла</h3>
+        <p>Сначала проверьте контекст и содержимое файла. Команда удалит перечисленные в нём объекты, включая Deployment и Service из примера.</p>
+        <pre>kubectl delete -f web.yaml -n demo</pre>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="workloads" data-icon="layers" data-color="teal">
+    <h2>Поды и Deployment</h2>
+    <div class="cards">
+      <article id="deployments" data-tags="deployment replicaset реплики статус список деплой">
+        <h3>Проверить число реплик</h3>
+        <p>Сравнить желаемое и фактическое число реплик Deployment и его ReplicaSet в <code>demo</code>.</p>
+        <pre>kubectl get deployments,rs -n demo</pre>
+      </article>
+      <article id="watch-pods" data-tags="поды отслеживать наблюдение метки label selector">
+        <h3>Следить за подами приложения</h3>
+        <p>Показывать изменения для подов с меткой <code>app=web</code>. Чтобы остановить наблюдение, нажмите Ctrl+C.</p>
+        <pre>kubectl get pods -n demo -l app=web -w</pre>
+      </article>
+      <article id="update-image" data-tags="контейнер образ тег версия rolling update deployment">
+        <h3>Обновить образ контейнера</h3>
+        <p>Заменить образ контейнера <code>nginx</code> в шаблоне пода. Обновите также исходный манифест, чтобы сохранить изменение.</p>
+        <pre>kubectl set image deployment/web nginx=nginx:mainline-alpine -n demo</pre>
+      </article>
+      <article id="rollout-status" data-tags="статус готовность завершение ждать деплой таймаут">
+        <h3>Дождаться обновления</h3>
+        <p>Следить за развёртыванием до двух минут. По истечении времени kubectl завершится, а контроллер продолжит работу.</p>
+        <pre>kubectl rollout status deployment/web -n demo --timeout=2m</pre>
+      </article>
+      <article id="rollout-history" data-tags="ревизии версии деплой список история">
+        <h3>История ревизий</h3>
+        <p>Посмотреть сохранённые ревизии. Для просмотра шаблона конкретной ревизии добавьте, например, <code>--revision=2</code>.</p>
+        <pre>kubectl rollout history deployment/web -n demo</pre>
+      </article>
+      <article id="rollout-undo" data-tags="rollback откат отменить вернуть версию деплой">
+        <h3>Откатить обновление</h3>
+        <p>Вернуть шаблон пода из предыдущей ревизии. Число реплик и содержимое ConfigMap при этом сохранятся.</p>
+        <pre>kubectl rollout undo deployment/web -n demo</pre>
+      </article>
+      <article id="rollout-restart" data-tags="рестарт перезагрузка пересоздать поды deployment">
+        <h3>Перезапустить приложение</h3>
+        <p>Пересоздать поды по стратегии обновления Deployment. Полезно после изменения переменных окружения в ConfigMap.</p>
+        <pre>kubectl rollout restart deployment/web -n demo</pre>
+      </article>
+      <article id="scale" data-tags="масштабирование реплики количество подов deployment">
+        <h3>Изменить число реплик</h3>
+        <p>Запросить три реплики <code>web</code>. Если настроен HorizontalPodAutoscaler, он может снова изменить это число.</p>
+        <pre>kubectl scale deployment/web -n demo --replicas=3</pre>
+      </article>
+      <article id="autoscaling" data-kind="yaml" data-tags="hpa автомасштабирование метрики нагрузка реплики">
+        <h3>HPA · масштабирование по CPU</h3>
+        <p>Поддерживать от 2 до 6 реплик при целевой загрузке 70% от запроса CPU. Нужны Metrics API и <code>requests.cpu</code> у контейнеров.</p>
+<pre>apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: web
+  namespace: demo
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70</pre>
+      </article>
+      <article id="autoscaling-status" data-tags="hpa автомасштабирование метрики cpu targets unknown">
+        <h3>Проверить работу HPA</h3>
+        <p>Сравнить текущую нагрузку с целевой. Если метрики недоступны, проверьте условия и события в конце вывода.</p>
+        <pre>kubectl describe hpa web -n demo</pre>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="network" data-icon="route" data-color="cyan">
+    <h2>Сеть и сервисы</h2>
+    <div class="cards">
+      <article id="services" data-tags="service ingress svc ing балансировщик список адреса">
+        <h3>Адреса и порты</h3>
+        <p>Показать типы сервисов, их IP-адреса и порты, а также хосты и адреса Ingress.</p>
+        <pre>kubectl get services,ingress -n demo</pre>
+      </article>
+      <article id="port-forward" data-tags="проброс порт localhost открыть браузер доступ туннель">
+        <h3>Открыть приложение локально</h3>
+        <p>Перейдите на <code>http://localhost:8080</code>, пока команда работает. Запросы пойдут в один из подов сервиса <code>web</code>.</p>
+        <pre>kubectl port-forward service/web 8080:80 -n demo</pre>
+      </article>
+      <article id="service-selector" data-tags="service svc selector метки targetport диагностика">
+        <h3>Проверить селектор и порты</h3>
+        <p>Сверить <code>Selector</code> с метками подов, а <code>TargetPort</code> с портом, на котором слушает приложение.</p>
+        <pre>kubectl describe service web -n demo</pre>
+      </article>
+      <article id="endpoints" data-tags="endpoints service ip backend адреса диагностика">
+        <h3>Найти адреса подов за сервисом</h3>
+        <p>Посмотреть EndpointSlice для <code>web</code>. Добавьте <code>-o yaml</code>, чтобы проверить поле <code>conditions.ready</code> каждого адреса.</p>
+        <pre>kubectl get endpointslices -n demo -l kubernetes.io/service-name=web</pre>
+      </article>
+      <article id="dns-check" data-tags="dns service nslookup домен резолвинг">
+        <h3>Проверить DNS из пода</h3>
+        <p>Создать временный под в <code>demo</code>, запросить адрес сервиса <code>web</code> и удалить под после выхода из команды.</p>
+        <pre>kubectl run dns-check -n demo --rm -i --restart=Never --image=busybox:1.37 --command -- nslookup web</pre>
+      </article>
+      <article id="ingress-class" data-tags="класс контроллер ingressclass">
+        <h3>Найти класс Ingress</h3>
+        <p>Уточнить имена классов и их контроллеры. Если класса по умолчанию нет, укажите в Ingress поле <code>spec.ingressClassName</code>.</p>
+        <pre>kubectl get ingressclass</pre>
+      </article>
+      <article id="ingress" data-kind="yaml" data-tags="маршрутизация внешний доступ http домен хост">
+        <h3>Ingress · маршрут по имени хоста</h3>
+        <p>Для HTTP без TLS нужен контроллер Ingress и класс по умолчанию. Замените <code>web.example.com</code> своим доменом и направьте его на адрес контроллера.</p>
+<pre>apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  namespace: demo
+spec:
+  rules:
+    - host: web.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port:
+                  number: 80</pre>
+      </article>
+      <article id="network-policy" data-kind="yaml" data-tags="сетевая политика безопасность доступ изоляция cni трафик">
+        <h3>NetworkPolicy · доступ от клиента</h3>
+        <p>Разрешить вход на TCP-порт 80 от подов <code>app=client</code> в <code>demo</code>. Нужна поддержка NetworkPolicy. Без других разрешающих правил доступ через Ingress может пропасть.</p>
+<pre>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web-from-client
+  namespace: demo
+spec:
+  podSelector:
+    matchLabels:
+      app: web
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: client
+      ports:
+        - protocol: TCP
+          port: 80</pre>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="jobs" data-icon="clock" data-color="purple">
+    <h2>Задания</h2>
+    <div class="cards">
+      <article id="job" data-kind="yaml" data-tags="однократный запуск задача batch выполнение">
+        <h3>Job · разовый запуск</h3>
+        <p>Вывести дату в UTC и завершить работу. Контроллер удалит задание и его поды через час после завершения.</p>
+<pre>apiVersion: batch/v1
+kind: Job
+metadata:
+  name: show-date
+  namespace: demo
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: date
+          image: busybox:1.37
+          command: ["date", "-u"]</pre>
+      </article>
+      <article id="cronjob" data-kind="yaml" data-tags="расписание cron таймер запуск задача batch">
+        <h3>CronJob · запуск по расписанию</h3>
+        <p>Запускать задание в начале каждого часа по UTC. Политика <code>Forbid</code> запрещает параллельные запуски этого CronJob.</p>
+<pre>apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: hourly
+  namespace: demo
+spec:
+  schedule: "0 * * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: date
+              image: busybox:1.37
+              command: ["date", "-u"]</pre>
+      </article>
+      <article id="jobs-status" data-tags="job cronjob расписание статус список">
+        <h3>Проверить запуски</h3>
+        <p>Посмотреть расписания, время последнего запуска и количество успешно завершённых подов у каждого Job.</p>
+        <pre>kubectl get cronjobs,jobs -n demo</pre>
+      </article>
+      <article id="jobs-manual" data-tags="job cronjob вручную повторить запустить">
+        <h3>Запустить вне расписания</h3>
+        <p>Создать отдельный Job по шаблону <code>hourly</code>. Для следующего ручного запуска выберите новое имя.</p>
+        <pre>kubectl create job manual-run --from=cronjob/hourly -n demo</pre>
+      </article>
+      <article id="jobs-wait" data-tags="job ожидание успех завершение">
+        <h3>Дождаться успешного завершения</h3>
+        <p>Ждать условия <code>Complete</code> до минуты. При ошибке задания проверьте его статус и события.</p>
+        <pre>kubectl wait --for=condition=complete job/show-date -n demo --timeout=60s</pre>
+      </article>
+      <article id="jobs-result" data-tags="job результат логи вывод журнал">
+        <h3>Прочитать вывод задания</h3>
+        <p>Получить логи пода, который создал <code>show-date</code>. Команда работает, пока под и его логи доступны.</p>
+        <pre>kubectl logs job/show-date -n demo</pre>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="config" data-icon="file" data-color="amber">
+    <h2>Конфигурация</h2>
+    <div class="cards">
+      <article id="config-list" data-tags="настройки список cm секреты">
+        <h3>Найти ConfigMap и Secret</h3>
+        <p>Показать имена объектов и количество ключей в demo. Значения в таблицу не выводятся.</p>
+        <pre>kubectl get configmaps,secrets -n demo</pre>
+      </article>
+      <article id="config-secret" data-tags="секреты создать пароль файл токен">
+        <h3>Создать Secret из файла</h3>
+        <p>Записать содержимое локального файла в ключ <code>token</code>. Проверьте, нет ли лишнего перевода строки в конце файла.</p>
+        <pre>kubectl create secret generic web-auth -n demo --from-file=token=./token.txt</pre>
+      </article>
+      <article id="config-map" data-kind="yaml" data-tags="настройки cm файл страница nginx">
+        <h3>ConfigMap · главная страница</h3>
+        <p>Сохранить текст для nginx. При монтировании ключ <code>index.html</code> станет именем файла.</p>
+<pre>apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-content
+  namespace: demo
+data:
+  index.html: |
+    Hello from Kubernetes!</pre>
+      </article>
+      <article id="config-pod" data-kind="yaml" data-tags="тома монтирование подключение секреты файлы">
+        <h3>Pod · подключить ConfigMap и Secret</h3>
+        <p>Сначала создайте оба объекта. Nginx отдаёт страницу из ConfigMap. Файл <code>/run/secrets/web/token</code> расположен вне каталога сайта.</p>
+<pre>apiVersion: v1
+kind: Pod
+metadata:
+  name: web-config
+  namespace: demo
+spec:
+  containers:
+    - name: nginx
+      image: nginx:stable-alpine
+      volumeMounts:
+        - name: content
+          mountPath: /usr/share/nginx/html
+          readOnly: true
+        - name: auth
+          mountPath: /run/secrets/web
+          readOnly: true
+  volumes:
+    - name: content
+      configMap:
+        name: web-content
+    - name: auth
+      secret:
+        secretName: web-auth</pre>
+      </article>
+      <article id="config-keys" data-tags="секреты ключи размер проверка">
+        <h3>Проверить ключи Secret</h3>
+        <p>Убедиться, что в <code>web-auth</code> есть ключ <code>token</code>. В разделе Data видны имена ключей и размеры значений в байтах.</p>
+        <pre>kubectl describe secret web-auth -n demo</pre>
+      </article>
+      <article id="config-refresh" data-kind="note" data-tags="configmap secret обновление перезапуск env envFrom переменные окружения">
+        <h3>Когда обновятся настройки</h3>
+        <p>Файлы ConfigMap и Secret в томах обновляются с задержкой. Приложению нужно их перечитать. При монтировании через <code>subPath</code> и для переменных окружения пересоздайте под.</p>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="storage" data-icon="storage" data-color="cyan">
+    <h2>Хранилище</h2>
+    <div class="cards">
+      <article id="storage-classes" data-tags="storageclass sc диск provisioner">
+        <h3>Доступные классы хранения</h3>
+        <p>Найти StorageClass с пометкой <code>(default)</code> и проверить режим привязки томов в столбце VOLUMEBINDINGMODE.</p>
+        <pre>kubectl get storageclass</pre>
+      </article>
+      <article id="storage-list" data-tags="persistentvolumeclaim pv статус список">
+        <h3>Проверить привязку томов</h3>
+        <p>У заявок со статусом <code>Bound</code> в столбце VOLUME указано имя выделенного PersistentVolume.</p>
+        <pre>kubectl get pvc -n demo</pre>
+      </article>
+      <article id="storage-claim" data-kind="yaml" data-tags="pvc диск том storageclass">
+        <h3>PVC · запросить 1 ГиБ</h3>
+        <p>Для автоматического выделения тома нужен подходящий класс по умолчанию. Другой класс можно задать в <code>spec.storageClassName</code>.</p>
+<pre>apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: web-data
+  namespace: demo
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi</pre>
+      </article>
+      <article id="storage-pod" data-kind="yaml" data-tags="pvc том подключение монтирование диск">
+        <h3>Pod · смонтировать том</h3>
+        <p>Подключить PVC <code>web-data</code> из demo к отдельному поду. Файлы в <code>/data</code> сохранятся при пересоздании пода с той же заявкой.</p>
+<pre>apiVersion: v1
+kind: Pod
+metadata:
+  name: web-storage
+  namespace: demo
+spec:
+  containers:
+    - name: nginx
+      image: nginx:stable-alpine
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: web-data</pre>
+      </article>
+      <article id="storage-pending" data-tags="диагностика события ошибка том">
+        <h3>Почему PVC в статусе Pending</h3>
+        <p>Посмотреть события заявки. В режиме <code>WaitForFirstConsumer</code> привязка ждёт планирования первого пода с этим томом.</p>
+        <pre>kubectl describe pvc web-data -n demo</pre>
+      </article>
+      <article id="storage-access" data-kind="note" data-tags="режим доступа RWO RWOP PVC CSI">
+        <h3>Один узел или один под</h3>
+        <p><code>ReadWriteOnce</code> допускает запись с одного узла, где том могут использовать несколько подов. Для доступа только из одного пода нужен <code>ReadWriteOncePod</code> и совместимый драйвер CSI.</p>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="rbac" data-icon="shield" data-color="rose">
+    <h2>Права доступа</h2>
+    <div class="cards">
+      <article id="rbac-check" data-tags="rbac авторизация forbidden разрешения пользователь">
+        <h3>Проверить свои права</h3>
+        <p>Узнать, может ли текущий пользователь получить список подов в demo. Ответом будет <code>yes</code> или <code>no</code>.</p>
+        <pre>kubectl auth can-i list pods -n demo</pre>
+      </article>
+      <article id="rbac-account" data-tags="rbac sa сервисная учётная запись">
+        <h3>Создать ServiceAccount</h3>
+        <p>Создать учётную запись для приложения. Чтобы под работал от её имени, укажите <code>spec.serviceAccountName: reader</code> в его манифесте.</p>
+        <pre>kubectl create serviceaccount reader -n demo</pre>
+      </article>
+      <article id="rbac-role" data-kind="yaml" data-tags="rbac роль разрешения чтение список">
+        <h3>Role · чтение подов</h3>
+        <p>Разрешить просмотр подов и отслеживание изменений в demo. Для доступа к логам нужно отдельное разрешение на <code>pods/log</code>.</p>
+<pre>apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: demo
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]</pre>
+      </article>
+      <article id="rbac-binding" data-kind="yaml" data-tags="rbac привязка роль учётная запись">
+        <h3>RoleBinding · назначить роль</h3>
+        <p>Выдать ServiceAccount <code>reader</code> права роли <code>pod-reader</code> в demo. Другие разрешения этой учётной записи сохранятся.</p>
+<pre>apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: read-pods
+  namespace: demo
+subjects:
+  - kind: ServiceAccount
+    name: reader
+    namespace: demo
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: pod-reader</pre>
+      </article>
+      <article id="rbac-inspect" data-tags="rbac роли привязки subjects">
+        <h3>Проверить привязку</h3>
+        <p>Посмотреть, на какую роль ссылается <code>read-pods</code> и кому она назначена.</p>
+        <pre>kubectl describe rolebinding read-pods -n demo</pre>
+      </article>
+      <article id="rbac-as" data-tags="rbac impersonation sa проверка авторизация forbidden">
+        <h3>Проверить права ServiceAccount</h3>
+        <p>Проверить доступ от имени <code>reader</code>. Чтобы использовать <code>--as</code>, нужны права <code>impersonate</code> для этой учётной записи.</p>
+        <pre>kubectl auth can-i list pods -n demo --as=system:serviceaccount:demo:reader</pre>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="debug" data-icon="bug" data-color="rose">
+    <h2>Диагностика</h2>
+    <div class="cards">
+      <article id="pod-locations" data-tags="поды ip адреса размещение узлы ноды метки labels">
+        <h3>Где запущены поды</h3>
+        <p>Найти имена, IP-адреса и узлы подов <code>web</code>. В следующих командах замените <code>POD</code> именем из столбца NAME.</p>
+        <pre>kubectl get pods -l app=web -n demo -o wide</pre>
+      </article>
+      <article id="describe" data-tags="под контейнер события причина перезапуска рестарт статус">
+        <h3>Почему под не готов</h3>
+        <p>Проверить состояние контейнера, причину последней остановки, результаты проб и события в разделе Events.</p>
+        <pre>kubectl describe pod POD -n demo</pre>
+      </article>
+      <article id="logs" data-tags="логи журналы вывод реплики контейнеры приложение">
+        <h3>Логи всех реплик</h3>
+        <p>Получить до 100 последних строк nginx из каждого пода с меткой <code>app=web</code>. В начале строки будет имя источника.</p>
+        <pre>kubectl logs -n demo -l app=web -c nginx --tail=100 --prefix</pre>
+      </article>
+      <article id="previous-logs" data-tags="прошлые логи журнал сбой падение crashloopbackoff">
+        <h3>Логи до перезапуска</h3>
+        <p>Посмотреть вывод предыдущего экземпляра контейнера в том же поде. Замените <code>POD</code> именем пода.</p>
+        <pre>kubectl logs POD -c nginx -n demo --previous</pre>
+      </article>
+      <article id="follow-logs" data-tags="логи журнал поток следить онлайн live">
+        <h3>Следить за логами</h3>
+        <p>Вывести записи за последние пять минут и ждать новые строки от одной реплики. Для выхода нажмите Ctrl+C.</p>
+        <pre>kubectl logs -f deployment/web -n demo -c nginx --since=5m</pre>
+      </article>
+      <article id="exec" data-tags="зайти внутрь контейнер терминал shell консоль выполнить команду">
+        <h3>Открыть оболочку в контейнере</h3>
+        <p>Запустить <code>sh</code> в одной из реплик <code>web</code>. В образе должна быть оболочка. Чтобы выйти, введите <code>exit</code>.</p>
+        <pre>kubectl exec -it deployment/web -n demo -c nginx -- sh</pre>
+      </article>
+      <article id="events" data-tags="события ошибки предупреждения warning failedscheduling">
+        <h3>Предупреждения в namespace</h3>
+        <p>Найти проблемы с планированием подов, загрузкой образов и подключением томов в пространстве <code>demo</code>.</p>
+        <pre>kubectl events -n demo --types=Warning</pre>
+      </article>
+      <article id="metrics" data-tags="метрики потребление cpu память нагрузка pods metrics server">
+        <h3>Расход ресурсов по контейнерам</h3>
+        <p>Сравнить текущее потребление CPU и памяти. Нужен Metrics API, который обычно предоставляет Metrics Server.</p>
+        <pre>kubectl top pods -n demo --containers</pre>
+      </article>
+      <article id="pending" data-kind="note" data-tags="ожидание pod failedscheduling errimagepull imagepullbackoff">
+        <h3>Pending и ImagePullBackOff</h3>
+        <p>Если в Events есть <code>FailedScheduling</code>, проверьте свободные ресурсы, ограничения размещения и PVC. При <code>ImagePullBackOff</code> сверьте имя и тег образа, доступность реестра и <code>imagePullSecrets</code>.</p>
+      </article>
+      <article id="crash-loop" data-kind="note" data-tags="перезапуск рестарт контейнер killed память ошибки">
+        <h3>CrashLoopBackOff и OOMKilled</h3>
+        <p><code>CrashLoopBackOff</code> означает паузу перед очередным перезапуском. Проверьте <code>Last State</code> и логи с <code>--previous</code>. При <code>OOMKilled</code> сравните пики расхода памяти с лимитом контейнера и проверьте состояние узла.</p>
+      </article>
+    </div>
+  </section>
+  <section class="topic" id="reference" data-icon="book" data-color="teal">
+    <h2>Справочник</h2>
+    <div class="cards">
+      <article id="api-resources" data-tags="api список типы ресурсы сокращения алиасы shortnames crd">
+        <h3>Какие ресурсы доступны</h3>
+        <p>Показать имена ресурсов, сокращения, версии API и принадлежность к пространству имён для текущего кластера.</p>
+        <pre>kubectl api-resources</pre>
+      </article>
+      <article id="explain" data-tags="документация описание схема поля api yaml справка">
+        <h3>Уточнить поля манифеста</h3>
+        <p>Посмотреть описание и типы полей контейнера в Deployment. Добавьте <code>--recursive</code>, чтобы увидеть вложенные поля.</p>
+        <pre>kubectl explain deployment.spec.template.spec.containers</pre>
+      </article>
+      <article id="jsonpath" data-tags="вывод формат фильтр контейнеры образы теги json path">
+        <h3>Извлечь имена образов</h3>
+        <p>Вывести только образы контейнеров из шаблона Deployment. Одинарные кавычки подходят для Bash и Zsh.</p>
+        <pre>kubectl get deploy web -n demo -o jsonpath='{.spec.template.spec.containers[*].image}'</pre>
+      </article>
+      <article id="labels" data-tags="labels селектор фильтр метки список">
+        <h3>Сверить метки подов</h3>
+        <p>Вывести все метки отдельной колонкой. Используйте их для поиска по селектору, например <code>-l app=web</code>.</p>
+        <pre>kubectl get pods -n demo --show-labels</pre>
+      </article>
+      <article id="aliases" data-kind="note" data-tags="сокращения имена псевдонимы shortnames kubectl">
+        <h3>Сокращения в kubectl</h3>
+        <p><code>po</code> — Pod, <code>deploy</code> — Deployment, <code>rs</code> — ReplicaSet, <code>sts</code> — StatefulSet, <code>ds</code> — DaemonSet, <code>svc</code> — Service, <code>ing</code> — Ingress, <code>ns</code> — Namespace, <code>cm</code> — ConfigMap, <code>pvc</code> — PersistentVolumeClaim.</p>
+      </article>
+      <article id="dns" data-kind="note" data-tags="сеть сервис dns fqdn адрес домен service clusterip">
+        <h3>Как обратиться к сервису</h3>
+        <p>Из пода в <code>demo</code> используйте <code>http://web</code>, из другого пространства имён — <code>http://web.demo</code>. Полное имя при стандартном домене кластера — <code>web.demo.svc.cluster.local</code>.</p>
+      </article>
+      <article id="resources" data-kind="note" data-tags="лимиты запросы ресурсы cpu memory память процессор">
+        <h3>Requests и limits</h3>
+        <p>Планировщик учитывает <code>requests</code> при выборе узла. <code>100m</code> — десятая часть ядра CPU, <code>128Mi</code> — 128 МиБ памяти. При достижении лимита CPU процесс замедляется, при нехватке памяти контейнер может быть остановлен.</p>
+      </article>
+      <article id="probes" data-kind="note" data-tags="health check здоровье готовность пробы проверки запуск">
+        <h3>Три вида проверок</h3>
+        <p><code>startupProbe</code> даёт приложению время на запуск до начала остальных проверок. При сбое <code>readinessProbe</code> под перестаёт получать обычный трафик сервиса. Повторные сбои <code>livenessProbe</code> приводят к перезапуску контейнера согласно его политике.</p>
+      </article>
+    </div>
+  </section>
+  <footer>
+    <span>Kubernetes 1.38</span>
+    <a href="https://kubernetes.io/docs/tasks/tools/" target="_blank" rel="noopener">Установка kubectl</a>
+    <a href="https://kubernetes.io/docs/reference/kubectl/quick-reference/" target="_blank" rel="noopener">Команды kubectl</a>
+    <a href="https://kubernetes.io/docs/reference/kubernetes-api/" target="_blank" rel="noopener">Справочник API</a>
+    <a href="https://kubernetes.io/docs/tasks/debug/" target="_blank" rel="noopener">Диагностика</a>
+  </footer>
+</main>
+</div>
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title">Горячие клавиши</h2>
+  <form method="dialog"><button class="icon-button" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-close"/></svg></button></form>
+  <dl>
+    <div><dt>Поиск</dt><dd><kbd>/</kbd> или <kbd id="key-hint">Ctrl K</kbd></dd></div>
+    <div><dt>Очистить поиск или закрыть</dt><dd><kbd>Esc</kbd></dd></div>
+    <div><dt>Печать выборки</dt><dd><kbd id="key-print">Ctrl P</kbd></dd></div>
+    <div><dt>Горячие клавиши</dt><dd><kbd>?</kbd></dd></div>
+  </dl>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="../assets/sheet.js"></script>
+</body>
+</html>

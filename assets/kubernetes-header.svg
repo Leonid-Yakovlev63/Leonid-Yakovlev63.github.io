@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" fill="none">
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".46" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="horizon"><rect width="640" height="220" fill="url(#fade)"/></mask>
+    <radialGradient id="sky">
+      <stop stop-color="#86beff" stop-opacity=".33"/>
+      <stop offset="1" stop-color="#9bc7ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#6996f1" opacity=".35"/>
+    </pattern>
+    <path id="star" d="M0-7Q1-1 7 0 1 1 0 7-1 1-7 0-1-1 0-7Z"/>
+    <linearGradient id="blue" x2=".8" y2="1">
+      <stop stop-color="#75baff"/>
+      <stop offset=".46" stop-color="#347df9"/>
+      <stop offset="1" stop-color="#1b4ad7"/>
+    </linearGradient>
+    <path id="badge" d="M-7-100.6Q0-104 7-100.6L74.3-68.2Q81.3-64.8 83-57.2L99.6 15.5Q101.4 23.1 96.5 29.2L50 87.6Q45.1 93.7 37.3 93.7H-37.3Q-45.1 93.7-50 87.6L-96.5 29.2Q-101.4 23.1-99.6 15.5L-83-57.2Q-81.3-64.8-74.3-68.2Z"/>
+    <g id="helm">
+      <use href="#badge" y="6" fill="#2044bd"/>
+      <use href="#badge" fill="url(#blue)"/>
+      <path d="M0-102.3 83-57.2 99.6 15.5 0 0-99.6 15.5-83-57.2Z" fill="#a2d7ff" opacity=".12"/>
+      <path d="M-98.8 25 0 0l44 92Q42 93.7 37.3 93.7H-37.3Q-45.1 93.7-50 87.6Z" fill="#1040c4" opacity=".13"/>
+      <g fill="#fff">
+        <circle r="61" fill="none" stroke="#fff" stroke-width="11"/>
+        <path id="spoke" d="M-8-15Q-4-38-4-50L-4.5-78a4.5 4.5 0 0 1 9 0L4-50Q4-38 8-15Z"/>
+        <use href="#spoke" transform="rotate(51.429)"/>
+        <use href="#spoke" transform="rotate(102.857)"/>
+        <use href="#spoke" transform="rotate(154.286)"/>
+        <use href="#spoke" transform="rotate(205.714)"/>
+        <use href="#spoke" transform="rotate(257.143)"/>
+        <use href="#spoke" transform="rotate(308.571)"/>
+        <circle r="13.5" stroke="#fff" stroke-width="12" fill="none"/>
+      </g>
+    </g>
+    <g id="node" stroke-linejoin="round" stroke-width="1.25" stroke="#edf6ff">
+      <path d="M-25-14 0-28 25-14 0 0Z" fill="#c5e5ff"/>
+      <path d="M-25-14 0 0v29l-25-14Z" fill="#75b7ff"/>
+      <path d="M25-14 0 0v29l25-14Z" fill="#3777ed"/>
+    </g>
+  </defs>
+  <g mask="url(#horizon)">
+    <ellipse cx="424" cy="115" rx="283" ry="113" fill="url(#sky)"/>
+    <path d="M99 118 380 10H640V196H245Z" fill="url(#dots)"/>
+    <circle cx="406" cy="103" r="95" stroke="#719ff3" stroke-opacity=".6" stroke-dasharray="2 6"/>
+    <g stroke="#6497f7" stroke-width="1.5" stroke-dasharray="3 5" opacity=".72">
+      <path d="M106 145 300 48 406 101 527 40 678 116"/>
+      <path d="M178 83 263 125 406 54 553 127 650 79"/>
+    </g>
+    <g stroke="#87b3fb" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M76 171 170 124 308 193 406 144 508 195 627 135 670 157"/>
+      <path d="M123 205 263 135 333 170 406 134 479 170 553 133 662 188"/>
+      <path d="M300 48V122L406 175 527 114.5V40"/>
+    </g>
+    <g fill="#5795ff" stroke="#e5f2ff" stroke-width="1.75">
+      <circle cx="300" cy="122" r="4.5"/><circle cx="527" cy="114.5" r="4.5"/>
+      <circle cx="308" cy="193" r="4.5"/><circle cx="508" cy="195" r="4.5"/>
+      <circle cx="592" cy="153" r="4.5"/><circle cx="211" cy="144" r="4.5"/>
+    </g>
+    <g transform="translate(406 164)" stroke-linejoin="round" stroke-width="1.5">
+      <path d="M-83 0v7L0 48 83 7V0Z" fill="#70a8ff" stroke="#70a8ff"/>
+      <path d="M-83 0 0-41 83 0 0 41Z" fill="#cae4ff" stroke="#87b3fb"/>
+      <path d="M-68 0 0-34 68 0 0 34Z" stroke="#fff"/>
+      <ellipse rx="46" ry="8" fill="#528de6" opacity=".32"/>
+    </g>
+    <use href="#node" transform="translate(300 48) scale(.5)"/>
+    <use href="#node" transform="translate(527 40) scale(.48)"/>
+    <use href="#node" transform="translate(263 127) scale(.7)"/>
+    <use href="#node" transform="translate(553 125) scale(.74)"/>
+    <use href="#helm" transform="translate(406 96) scale(.675)"/>
+    <g fill="#729ff5">
+      <use href="#star" x="334" y="31"/><use href="#star" x="506" y="103"/>
+      <use href="#star" x="219" y="71"/><use href="#star" x="609" y="93"/>
+      <circle cx="271" cy="86" r="2.7"/><circle cx="488" cy="36" r="2.5"/>
+      <circle cx="594" cy="49" r="2.4"/><circle cx="504" cy="148" r="3"/>
+    </g>
+  </g>
+</svg>

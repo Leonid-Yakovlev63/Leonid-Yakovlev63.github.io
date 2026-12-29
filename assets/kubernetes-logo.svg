@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-102 -106 204 204" fill="#fff">
+  <path fill="#326ce5" d="M-7-100.6Q0-104 7-100.6L74.3-68.2Q81.3-64.8 83-57.2L99.6 15.5Q101.4 23.1 96.5 29.2L50 87.6Q45.1 93.7 37.3 93.7H-37.3Q-45.1 93.7-50 87.6L-96.5 29.2Q-101.4 23.1-99.6 15.5L-83-57.2Q-81.3-64.8-74.3-68.2Z"/>
+  <circle r="61" fill="none" stroke="#fff" stroke-width="11"/>
+  <path id="spoke" d="M-8-15Q-4-38-4-50L-4.5-78a4.5 4.5 0 0 1 9 0L4-50Q4-38 8-15Z"/>
+  <use href="#spoke" transform="rotate(51.429)"/>
+  <use href="#spoke" transform="rotate(102.857)"/>
+  <use href="#spoke" transform="rotate(154.286)"/>
+  <use href="#spoke" transform="rotate(205.714)"/>
+  <use href="#spoke" transform="rotate(257.143)"/>
+  <use href="#spoke" transform="rotate(308.571)"/>
+  <circle r="13.5" stroke="#fff" stroke-width="12" fill="none"/>
+</svg>

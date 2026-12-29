@@ -3,25 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Шпаргалка по Istio для Kubernetes. Быстрый доступ к установке, управлению трафиком и диагностике.">
+  <meta name="description" content="Шпаргалки по Kubernetes и Istio. Команды kubectl и istioctl, манифесты YAML и диагностика приложений.">
   <title>Быстрый доступ — Leonid-Yakovlev63</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245ee5'/%3E%3Cpath d='m8 10 6 6-6 6m9 0h7' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <script>
-    // Use the preference already saved by the cheat sheet.
-    function syncTheme() {
-      try {
-        const dark = JSON.parse(localStorage.getItem('istio-sheet:theme')) === 'dark'
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-      } catch {}
-    }
-    syncTheme()
-  </script>
+  <script src="/assets/settings.js"></script>
   <link rel="stylesheet" href="/assets/home.css">
 </head>
 <body>
-  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-  </svg>
   <header>
     <div class="container bar">
       <div class="brand">
@@ -43,40 +31,56 @@
   <main class="container">
     <h1>Быстрый доступ</h1>
     <nav aria-label="Шпаргалки">
-      <a class="feature" href="/istio/" aria-labelledby="istio-title">
-        <h2 id="istio-title"><span>Istio</span> Cheat Sheet</h2>
-        <p>Команды и примеры конфигурации Istio для Kubernetes</p>
-        <span class="open">Открыть шпаргалку <svg aria-hidden="true"><use href="#arrow"/></svg></span>
-      </a>
-    </nav>
-    <nav aria-labelledby="sections">
-      <h2 id="sections">Разделы Istio</h2>
-      <div class="shortcuts">
-        <a href="/istio/#start">
-          <svg class="icon start" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8 15 5 12C8 6 14 2 21 3c1 7-3 13-9 16l-3-3zM6 11l-4-.4L5 7l4.4-.7M13 18l.4 4L17 19l.7-4.4M5 16q-2 1-2.5 5.5Q7 21 8 19"/>
-            <circle cx="15" cy="9" r="2"/>
-          </svg>
-          Быстрый старт
-          <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+      <section aria-labelledby="kubernetes-title">
+        <a class="feature kubernetes" href="/kubernetes/" aria-labelledby="kubernetes-title">
+          <h2 id="kubernetes-title"><span>Kubernetes</span> Cheat Sheet</h2>
+          <p>Команды kubectl и примеры манифестов YAML</p>
+          <span class="open">Открыть шпаргалку <svg aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></span>
         </a>
-        <a href="/istio/#traffic">
-          <svg class="icon traffic" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="5" cy="18.5" r="2.5"/><circle cx="5" cy="5.5" r="2.5"/><circle cx="19" cy="5.5" r="2.5"/>
-            <path d="M5 8v8m0 0c2-7 14 0 14-8"/>
-          </svg>
-          Управление трафиком
-          <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        <h3 id="kubernetes-sections">Разделы Kubernetes</h3>
+        <div class="shortcuts">
+          <a href="/kubernetes/#start">
+            <svg class="icon start" aria-hidden="true"><use href="/assets/icons.svg#i-start"/></svg>
+            Быстрый старт
+            <svg class="arrow" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg>
+          </a>
+          <a href="/kubernetes/#workloads">
+            <svg class="icon traffic" aria-hidden="true"><use href="/assets/icons.svg#i-layers"/></svg>
+            Поды и Deployment
+            <svg class="arrow" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg>
+          </a>
+          <a href="/kubernetes/#debug">
+            <svg class="icon debug" aria-hidden="true"><use href="/assets/icons.svg#i-bug"/></svg>
+            Диагностика
+            <svg class="arrow" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg>
+          </a>
+        </div>
+      </section>
+      <section aria-labelledby="istio-title">
+        <a class="feature istio" href="/istio/" aria-labelledby="istio-title">
+          <h2 id="istio-title"><span>Istio</span> Cheat Sheet</h2>
+          <p>Команды и примеры конфигурации Istio для Kubernetes</p>
+          <span class="open">Открыть шпаргалку <svg aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></span>
         </a>
-        <a href="/istio/#debug">
-          <svg class="icon debug" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="6" y="7" width="12" height="14" rx="6"/>
-            <path d="M9 7V6a3 3 0 0 1 6 0v1M6.5 11 3 9V7m3 7H2m4.5 3L3 19v2m14.5-10L21 9V7m-3 7h4m-4.5 3 3.5 2v2M12 13v8"/>
-          </svg>
-          Диагностика
-          <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-      </div>
+        <h3 id="sections">Разделы Istio</h3>
+        <div class="shortcuts">
+          <a href="/istio/#start">
+            <svg class="icon start" aria-hidden="true"><use href="/assets/icons.svg#i-start"/></svg>
+            Быстрый старт
+            <svg class="arrow" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg>
+          </a>
+          <a href="/istio/#traffic">
+            <svg class="icon traffic" aria-hidden="true"><use href="/assets/icons.svg#i-route"/></svg>
+            Управление трафиком
+            <svg class="arrow" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg>
+          </a>
+          <a href="/istio/#debug">
+            <svg class="icon debug" aria-hidden="true"><use href="/assets/icons.svg#i-bug"/></svg>
+            Диагностика
+            <svg class="arrow" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg>
+          </a>
+        </div>
+      </section>
     </nav>
   </main>
   <script>
@@ -89,7 +93,7 @@
     updateButton()
     theme.onclick = () => {
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
-      try { localStorage.setItem('istio-sheet:theme', JSON.stringify(root.dataset.theme)) } catch {}
+      saveSetting('theme', root.dataset.theme)
       updateButton()
     }
     window.addEventListener('pageshow', () => {

@@ -38,7 +38,7 @@ body {
   font: 1rem/1.5 Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, p { margin: 0 }
+h1, h2, h3, p { margin: 0 }
 a { text-decoration: none; color: inherit }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
 svg { width: 21px; height: 21px; flex: none }
@@ -78,7 +78,8 @@ header { background: var(--surface); border-bottom: 1px solid var(--border) }
 [data-theme="dark"] #theme .sun { display: block }
 #theme:hover { background: var(--page) }
 #theme:hover, .github:hover { color: var(--accent) }
-main { padding-block: clamp(46px, 8vh, 100px) 60px }
+main { padding-block: clamp(36px, 5vh, 60px) 60px }
+section + section { margin-top: 44px }
 h1 {
   margin-bottom: 30px;
   font-size: clamp(2rem, 3.5vw, 2.65rem);
@@ -91,7 +92,7 @@ h1 {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(36px, 5vw, 56px);
+  padding: clamp(32px, 4vw, 48px);
   background: var(--sky);
   border: 1px solid var(--edge);
   border-radius: 24px;
@@ -101,15 +102,18 @@ h1 {
   content: '';
   position: absolute;
   inset: 0 0 0 39%;
-  background: url(sail.svg) right bottom / 100% 100% no-repeat;
+  background: right bottom / 100% 100% no-repeat;
   z-index: -1;
 }
+.kubernetes::before { background-image: url(kubernetes.svg) }
+.istio::before { background-image: url(sail.svg) }
 [data-theme="dark"] .feature::before { filter: brightness(.83) hue-rotate(15deg) }
 .feature h2 {
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 730;
   line-height: 1.2;
   letter-spacing: -.045em;
+  text-wrap: balance;
 }
 .feature h2 span { color: var(--accent) }
 .feature p { color: var(--text); font-size: 1.1rem; max-width: min(20em, 52%); margin-block: 14px 30px }
@@ -125,7 +129,7 @@ h1 {
   box-shadow: 0 3px 7px #245ee524;
 }
 .feature:hover .open { background: #164dd1 }
-#sections { margin: 44px 0 18px; font-size: 1.4rem; letter-spacing: -.03em; font-weight: 660 }
+h3 { margin: 28px 0 16px; font-size: 1.4rem; letter-spacing: -.03em; font-weight: 660 }
 .shortcuts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px }
 .shortcuts a {
   display: flex;
@@ -173,13 +177,14 @@ h1 {
   h1 { font-size: 1.8rem; margin-bottom: 20px }
   .feature {
     --art-height: clamp(144px, 43vw, 230px);
-    padding: 28px 24px var(--art-height);
+    padding: 28px 24px calc(var(--art-height) + 10px);
     border-radius: 19px;
   }
   .feature::before { inset: auto 0 0; height: var(--art-height); background-size: auto 100% }
   .feature h2 { font-size: clamp(1.6rem, 7.4vw, 2rem) }
   .feature p { max-width: 20em; font-size: .96rem; margin-block: 10px 20px }
   .open { padding: 11px 16px; gap: 10px; font-size: .9rem }
-  #sections { margin: 28px 0 14px; font-size: 1.18rem }
+  h3 { margin: 24px 0 14px; font-size: 1.18rem }
+  section + section { margin-top: 32px }
   .shortcuts a { gap: 12px; padding: 13px; font-size: .94rem; border-radius: 14px }
 }
