@@ -1,7 +1,9 @@
 'use strict';
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-const icon = (name, extra = '') => '<svg class="icon ' + extra + '" aria-hidden="true"><use href="../assets/icons.svg#i-' + name + '"/></svg>';
+const sprite = $('#menu use').getAttribute('href').split('#')[0];
+const iconHref = name => sprite + '#i-' + name;
+const icon = (name, extra = '') => '<svg class="icon ' + extra + '" aria-hidden="true"><use href="' + iconHref(name) + '"/></svg>';
 const query = $('#query'), help = $('#help'), favButton = $('#favorites'), fold = $('#fold');
 const topics = $$('.topic'), cards = $$('article');
 const saved = new Set(readSetting('favorites', []));
@@ -263,7 +265,7 @@ function filter(goTop = true) {
   empty.hidden = !!count;
   if (!count) {
     const noSaved = favoritesOnly && $('.count',favButton).textContent === '0';
-    $('use',empty).setAttribute('href',noSaved ? '../assets/icons.svg#i-bookmark' : '../assets/icons.svg#i-search');
+    $('use',empty).setAttribute('href',iconHref(noSaved ? 'bookmark' : 'search'));
     $('h2',empty).textContent = noSaved ? 'В избранном пока пусто' : 'Ничего не найдено';
     $('p',empty).textContent = noSaved ? 'Нажмите на закладку в углу карточки, чтобы сохранить её в этом браузере.' :
       'Попробуйте другой запрос или сбросьте фильтры.';
